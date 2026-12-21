@@ -1,4 +1,18 @@
-# 1122 Academy presenter
+# Vidu S3 · 1122 Academy presenter
+
+A studio for creating AI presenters you can interrupt in the middle of a sentence.
+
+<p align="center">
+  <img src="docs/portfolio/vidu.webp" width="552" alt="A miniature presenter inside a violet phone with a floating voice waveform.">
+</p>
+
+Give a presenter a role and reference facts, then switch from a scripted line to a two-way call. The interesting moment is an interruption, when the agent has to stop speaking and listen.
+
+The preview uses a synthetic presenter and voice. See [usage and attribution](#usage-and-attribution) for the source materials and permissions that apply to the presenter.
+
+`Node.js` · `Python` · `FFmpeg` · `Speech synthesis`
+
+[Demo · 0:58](https://github.com/abnaceur/personal-website/blob/main/public/film/vidu.mp4) (private portfolio access) · [Open the studio](#agent-studio-and-video-calls)
 
 ## Agent Studio and video calls
 
