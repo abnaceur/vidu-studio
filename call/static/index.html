@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Call Sami · 1122 Academy</title>
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/brand/manrope-800.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/research.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body data-view="lobby" data-loading>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></symbol>
+    <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="m2 2 20 20M9 9v3a3 3 0 0 0 5.1 2.1M15 9V5a3 3 0 0 0-5.8-1M5 10v2a7 7 0 0 0 12 5M19 13v-3M12 19v3"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 5-3.5a.65.65 0 0 1 1 .6v9.8a.65.65 0 0 1-1 .6L16 14"/></symbol>
+    <symbol id="i-cam-off" viewBox="0 0 24 24"><path d="M2 2l20 20M8 5h5a3 3 0 0 1 3 3v2l5-3.5a.65.65 0 0 1 1 .6V17l-2-1M15 18a3 3 0 0 1-2 1H5a3 3 0 0 1-3-3V8c0-1.4.8-2.3 2-2.8"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM15 8a5 5 0 0 1 0 8m3.4-11.5a10 10 0 0 1 0 15"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m3.1 2.2 3.7-.1c.8 0 1.4.6 1.6 1.3l1.1 4c.2.8 0 1.3-.6 1.9L7.3 11a15.7 15.7 0 0 0 5.8 5.7l1.7-1.6c.6-.6 1.1-.8 1.9-.6l4 1.1c.8.2 1.3.8 1.3 1.7l-.1 3.6c0 .8-.8 1.6-1.8 1.5C10.4 21.5 2.5 13.6 1.6 4c-.1-1 .7-1.8 1.5-1.8Z"/></symbol>
+    <symbol id="i-end" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1.3 12.2Q5 7.9 12 7.9t10.7 4.3q1 1.2 0 2.5l-2 2q-.9.9-2 .2l-2.8-1.7q-.9-.5-.9-1.6v-1.8a17 17 0 0 0-6 0v1.8q0 1.1-.9 1.6L5.3 17q-1.1.6-2-.2l-2-2q-1-1.4 0-2.6Z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.85 2.85 0 1 1 4.3 2.6c-1 .6-1.5.8-1.5 2M12 17h.01"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-cc" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 10a2.5 2.5 0 0 0-4 2 2.5 2.5 0 0 0 4 2m8-4a2.5 2.5 0 0 0-4 2 2.5 2.5 0 0 0 4 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-13v16m4-11v6"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 10h.1M10 10h.1M14 10h.1M18 10h.1M8 14h8"/></symbol>
+    <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.1" ry="9.4"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="14" rx="2.5"/><path d="M8 21h8m-4-3v3m0-7V7.5m-3 3 3-3 3 3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4l7-7m-7 7 7 7"/></symbol>
+    <symbol id="i-again" viewBox="0 0 24 24"><path d="M20 10a8.2 8.2 0 1 0-.3 5M20 4v6h-6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3.3"/></symbol>
+  </svg>
+  <div class="shell">
+    <header>
+      <a href="https://1122.academy" rel="noopener noreferrer" target="_blank" class="brand" aria-label="1122 Academy website">
+        <img src="/brand/1122-beor-be.png" width="80" height="45" alt="1122 Be or be"><span>Academy</span>
+      </a>
+      <nav aria-label="Call options">
+        <a class="navItem studioLink" id="studioLink" href="/admin" aria-label="Agent Studio"><svg><use href="#i-lock"/></svg><span>Admin</span></a>
+        <button id="contact" class="navItem" aria-label="Contact" hidden><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></button>
+        <button id="help" class="navItem" aria-label="How it works"><svg><use href="#i-help"/></svg><span>How it works</span></button>
+        <button id="settings" class="round" title="Call settings" aria-label="Call settings"><svg><use href="#i-settings"/></svg></button>
+      </nav>
+    </header>
+    <main>
+      <div id="stage">
+        <div id="picture">
+          <div id="avatarVideo">
+            <img class="layer" id="poster" fetchpriority="high" alt="Sami, the AI guide, in his navy 1122 Academy polo">
+            <canvas id="speaker" class="layer" width="432" height="448" aria-hidden="true"></canvas>
+            <video id="remote" class="layer" playsinline muted autoplay></video>
+          </div>
+          <button id="resumeShare" hidden><svg><use href="#i-screen"/></svg>Resume sharing</button>
+          <section id="webStage" hidden aria-label="Shared Brave tab">
+            <div class="screenBar">
+              <div class="braveLabel"><i></i><b>Brave</b></div>
+              <div class="tabActions history" role="group" aria-label="Browser navigation">
+                <button data-action="back" aria-label="Go back" title="Go back"><svg><use href="#i-back"/></svg></button>
+                <button data-action="forward" aria-label="Go forward" title="Go forward"><svg><use href="#i-back"/></svg></button>
+                <button data-action="reload" aria-label="Reload" title="Reload"><svg><use href="#i-again"/></svg></button>
+              </div>
+              <a id="screenURL" rel="noopener noreferrer" target="_blank"><span id="screenHost"></span><svg><use href="#i-external"/></svg></a>
+              <div class="tabActions" role="group" aria-label="Shared tab controls">
+                <button data-action="up" aria-label="Scroll up" title="Scroll up"><svg><use href="#i-chevron"/></svg></button>
+                <button data-action="down" aria-label="Scroll down" title="Scroll down"><svg><use href="#i-chevron"/></svg></button>
+                <button data-action="zoomOut" aria-label="Zoom out" title="Zoom out"><svg><use href="#i-minus"/></svg></button>
+                <button data-action="zoomIn" aria-label="Zoom in" title="Zoom in"><svg><use href="#i-plus"/></svg></button>
+              </div>
+              <button id="tabTools" aria-controls="browserSheet" aria-expanded="false" title="Browser menu" aria-label="Browser menu"><svg><use href="#i-more"/></svg></button>
+              <button id="stopShare" data-action="stop" title="Stop sharing and keep the tab" aria-label="Stop sharing"><svg><use href="#i-close"/></svg><span>Stop sharing</span></button>
+            </div>
+            <div class="webPane" id="webPane" tabindex="0" aria-label="Shared Brave page. Click links and fields, swipe or use arrow keys to scroll.">
+              <img id="screenFrame" alt="" draggable="false" hidden>
+              <span id="agentTarget" aria-hidden="true" hidden></span>
+              <span id="tabPointer" hidden></span>
+              <div id="openingTab" role="status"><span class="loader"></span><span id="tabMessage">Opening Brave…</span></div>
+            </div>
+            <div id="browserSheet" hidden>
+              <form id="browserForm" role="dialog" aria-labelledby="browserTitle">
+                <div class="sheetTitle"><b id="browserTitle">Brave tab</b>
+                  <button type="button" id="dismissSheet" aria-label="Dismiss browser menu"><svg><use href="#i-close"/></svg></button>
+                </div>
+                <p id="browserHint" hidden></p>
+                <div class="browserRow">
+                  <input id="browserText" type="text" maxlength="700" aria-label="Website or search" autocomplete="off" autocapitalize="off" spellcheck="false">
+                  <select id="browserSelect" aria-label="Select an option" hidden></select>
+                  <button type="button" id="cancelAction" hidden>Cancel</button>
+                  <button id="applyAction" type="submit">Go</button>
+                </div>
+                <div id="browserLinks">
+                  <button type="button" data-action="back">Back</button>
+                  <button type="button" data-action="forward">Forward</button>
+                  <button type="button" data-action="reload">Reload</button>
+                  <button type="button" id="findText">Find</button>
+                  <button type="button" id="closeTab" data-action="close">Close tab</button>
+                </div>
+              </form>
+            </div>
+          </section>
+          <button id="moveVideo" title="Move the speaker to the other side" aria-label="Move the speaker to the other side" hidden></button>
+          <div id="presence"><i></i><span id="presenceText">Available now</span><time id="clock" hidden>00:00</time></div>
+          <button id="expand" class="glass" title="Full screen" aria-label="Full screen"><svg><use href="#i-expand"/></svg></button>
+          <button id="compactContact" class="glass">Contact</button>
+          <div id="self" hidden><video id="camera" muted playsinline autoplay></video><span>You</span></div>
+          <div id="connecting" hidden><span class="loader"></span><b id="connectText">Connecting…</b><button id="cancel">Cancel</button></div>
+          <section id="ended" hidden><svg><use href="#i-end"/></svg><h2>Call ended</h2><p id="summary"></p>
+            <button id="again" class="primary"><svg><use href="#i-phone"/></svg>Call again</button>
+            <button id="back">Back to preview</button>
+          </section>
+        </div>
+        <div id="captionRow" hidden><div id="captions" hidden></div></div>
+        <div id="tools" hidden>
+          <button class="round" id="mic" aria-label="Mute microphone"><svg><use href="#i-mic"/></svg></button>
+          <button class="round" id="cam" aria-label="Turn on camera"><svg><use href="#i-cam-off"/></svg></button>
+          <button class="round" id="volume" aria-label="Mute Sami"><svg><use href="#i-volume"/></svg></button>
+          <button class="round" id="cc" aria-label="Show captions"><svg><use href="#i-cc"/></svg></button>
+          <button class="round" id="shareScreen" aria-label="Share Brave tab" title="Share Brave tab" aria-pressed="false" hidden><svg><use href="#i-screen"/></svg></button>
+          <button id="hangup" class="danger" title="End call" aria-label="End call"><svg><use href="#i-end"/></svg><span>End call</span></button>
+        </div>
+      </div>
+
+      <section id="lobby">
+        <div class="kicker"><svg><use href="#i-wave"/></svg>AI video call</div>
+        <h1>Meet <strong id="agentName">Sami</strong><span>.</span></h1>
+        <p id="professionalRole" hidden></p>
+        <p id="description" class="description">Your AI guide to 1122 Academy. Ask about admissions, the projects you’ll build, or how learning with peers works.</p>
+        <div class="toggles">
+          <button id="lobbyMic" class="toggle" aria-pressed="true"><svg><use href="#i-mic"/></svg><span>Mic on</span><i></i></button>
+          <button id="lobbyCam" class="toggle" aria-pressed="false"><svg><use href="#i-cam-off"/></svg><span>Camera off</span><i></i></button>
+        </div>
+        <button class="primary" id="join" disabled><svg><use href="#i-phone"/></svg><span>Start call</span></button>
+        <p class="joinNote" id="note"><svg><use href="#i-web"/></svg>Ask me to share Brave and explore a website.</p>
+        <p id="billing" hidden></p>
+      </section>
+      <section id="chat" aria-label="Conversation" hidden>
+        <div class="chatHeading"><h2>Conversation</h2>
+          <div id="researchTools" role="group" aria-label="Options for the next question">
+            <button id="webNext" aria-pressed="false" aria-label="Search the web for the next question" title="Search the web for the next question"><svg><use href="#i-web"/></svg><span>Web</span></button>
+            <button id="showNext" aria-pressed="false" aria-label="Show the next answer in Brave" title="Show the next answer in Brave"><svg><use href="#i-screen"/></svg><span>Show</span></button>
+          </div>
+          <button id="save" aria-label="Download transcript" title="Download transcript"><svg><use href="#i-download"/></svg></button>
+        </div>
+        <div id="messages" role="log" aria-label="Transcript" aria-live="polite" tabindex="0"></div>
+        <div id="chatBottom">
+          <div id="topics" role="group" aria-label="Pick a suggested question to edit before sending" hidden></div>
+          <div class="lineStatus"><div class="state"><div id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <span id="status" role="status">Listening</span></div>
+            <button id="stop" title="Interrupt reply (Esc)" hidden><svg><use href="#i-stop"/></svg>Interrupt</button>
+          </div>
+          <form id="sendForm"><input type="text" id="question" aria-label="Message Sami" placeholder="Ask or paste a public link…" maxlength="700" autocomplete="off"><button aria-label="Send message" id="send" disabled><svg><use href="#i-up"/></svg></button></form>
+        </div>
+        <button id="saveAfter" hidden><svg><use href="#i-download"/></svg>Download transcript</button>
+      </section>
+    </main>
+    <footer>
+      <span id="credit">Powered by <span id="creditProvider">Codex</span> <b>+</b> <span id="creditVisual">Vidu S3</span></span>
+      <button id="privacy"><svg><use href="#i-lock"/></svg>Call privacy</button>
+    </footer>
+  </div>
+  <div id="notice" role="alert" hidden></div>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <button class="round close" id="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    <h2 id="modalTitle">How it works</h2>
+    <div id="contactPage" hidden>
+      <p>To follow up, email <strong id="contactName"></strong> directly. This call does not forward messages.</p>
+      <div class="address"><a id="professionalEmail"></a><button id="copyEmail">Copy</button></div>
+      <div class="profileLinks">
+        <a id="portfolio" target="_blank" rel="noopener noreferrer">Website <svg><use href="#i-external"/></svg></a>
+        <a id="professionalNetwork" target="_blank" rel="noopener noreferrer">LinkedIn <svg><use href="#i-external"/></svg></a>
+        <a id="repositories" target="_blank" rel="noopener noreferrer">GitHub <svg><use href="#i-external"/></svg></a>
+      </div>
+    </div>
+    <div id="helpPage" hidden>
+      <p><span id="helpSpeaker">Sami</span> is an AI guide. Speak in English and pause briefly for an answer. You can type a question at any time.</p>
+      <p>Use <strong>Interrupt</strong> or press <kbd>Esc</kbd> to stop a reply. Headphones help if your speakers feed into the microphone.</p>
+      <p class="webHelp">Ask for current information or paste a public link. <strong>Web</strong> runs a search with your next question. <strong>Show</strong> presents a page or call notes in a separate Brave tab.</p>
+      <p class="webHelp">Say “Share your screen” or use the screen button beside captions. Ask me to follow links, search a site, fill a field, change a filter or go back. You can also click the shared page yourself. The browser menu opens a new address or finds text.</p>
+      <p class="webHelp"><strong>Stop sharing</strong> returns to the video and keeps the tab open. Say “Resume sharing” to pick up where you left off. <strong>Close tab</strong> discards the page. Ending the call clears the browser.</p>
+      <p id="renderInfo"></p>
+      <a href="https://1122.academy" target="_blank" rel="noopener noreferrer">Visit 1122 Academy <svg><use href="#i-external"/></svg></a>
+    </div>
+    <div id="privacyPage" hidden>
+      <p>The call server transcribes microphone audio. Your camera is only a preview for you. Your agent can’t see it.</p>
+      <p>Typed messages and transcribed speech go to <span id="privacyProvider">Codex</span> using the call server’s sign-in. Avoid sharing sensitive information.</p>
+      <p class="webHelp">Web research sends a topic and relevant public links to the search provider. The selected AI can read public page text and use controls in a separate Brave tab. Your desktop and personal tabs stay private. Stopping sharing hides the tab. Close it to discard it.</p>
+      <p class="webHelp">Websites can see visits, clicks and text entered. Use public information only. Review requests before allowing an action. Use your own browser for sign-in, files, personal or payment details.</p>
+      <p id="privacyLive"></p>
+      <p>This app doesn’t save call recordings or a chat history. To keep a copy, download the transcript before closing the page or starting a new call.</p>
+    </div>
+    <div id="settingsPage" hidden>
+      <label for="micChoice">Microphone</label><select id="micChoice"><option value="">System default</option></select>
+      <label for="camChoice">Camera</label><select id="camChoice"><option value="">System default</option></select>
+      <p>Device names appear after you allow access. Your camera is optional and stays on this device.</p>
+      <button id="testTone" class="toggle"><svg><use href="#i-volume"/></svg>Test sound</button>
+      <label class="webSetting"><input type="checkbox" id="allowWeb" checked>Allow web research</label>
+      <p>Let the agent browse and interact with public websites. Turn this off to close its tab and use only saved knowledge and conversation for future questions.</p>
+    </div>
+  </dialog>
+</body>
+</html>

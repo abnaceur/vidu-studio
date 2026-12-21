@@ -1,0 +1,20 @@
+{
+  "duration": 9.0,
+  "lines": [
+    {
+      "start": 0.14,
+      "end": 1.56425,
+      "text": "Say you’re building|a booking app."
+    },
+    {
+      "start": 1.74425,
+      "end": 4.961333333333334,
+      "text": "A teammate taps twice,|and one person gets two seats."
+    },
+    {
+      "start": 5.201333333333333,
+      "end": 8.525500000000001,
+      "text": "You fix the bug, test it together,|and explain why it works."
+    }
+  ]
+}

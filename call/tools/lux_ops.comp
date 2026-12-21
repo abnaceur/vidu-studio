@@ -1,0 +1,166 @@
+#version 450
+// Scale, attention and convolution operations for the packed LuxTTS model.
+// Only the initial inputs and final output use FP32 offsets in the same arena.
+#extension GL_GOOGLE_include_directive : require
+#extension GL_EXT_shader_16bit_storage : require
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+#extension GL_KHR_shader_subgroup_shuffle : require
+#include "lux_operations.inc"
+layout(local_size_x = 256) in;
+layout(push_constant) uniform Parameters {
+    int op, n, a, b, c, d, e, f;
+}
+p;
+layout(std430, binding = 0) buffer Memory {
+    float16_t h[];
+};
+layout(std430, binding = 0) buffer InputOutput {
+    float io[];
+};
+const int D = 512, B = 256;
+shared float totals[8], maxs[8];
+float warpSum(float v) {
+    for (int j = 16; j > 0; j >>= 1)
+        v += subgroupShuffleXor(v, j);
+    return v;
+}
+float warpMax(float v) {
+    for (int j = 16; j > 0; j >>= 1)
+        v = max(v, subgroupShuffleXor(v, j));
+    return v;
+}
+float blockSum(float v) {
+    v = warpSum(v);
+    if (gl_SubgroupInvocationID == 0)
+        totals[gl_SubgroupID] = v;
+    barrier();
+    int t = int(gl_SubgroupInvocationID);
+    return warpSum(t < 8 ? totals[t] : 0.);
+}
+float blockMax(float v) {
+    v = warpMax(v);
+    if (gl_SubgroupInvocationID == 0)
+        maxs[gl_SubgroupID] = v;
+    barrier();
+    int t = int(gl_SubgroupInvocationID);
+    return warpMax(t < 8 ? maxs[t] : -1.e20);
+}
+float swoosh(float x, float shift, float offset) {
+    float d = x - shift, v = exp(-abs(d));
+    float u = 1. + v;
+    // Small inputs lose precision in log(1+x).
+    return max(0., d) + (v < .0001 ? v - .5 * v * v : log(u)) - .08 * x - offset;
+}
+void main() {
+    int i = int(gl_GlobalInvocationID.x);
+    int j = int(gl_LocalInvocationID.x);
+    int row = int(gl_WorkGroupID.x);
+    if (p.op == ATTENTION) {
+        int head = int(gl_WorkGroupID.y), limit = p.d, pitch = p.e;
+        int q = p.b + row * 272 + 256 + head * 4;
+        vec4 coeff = vec4(h[q], h[q + 1], h[q + 2], h[q + 3]);
+        int pos = p.c + (head * (2 * limit - 1) + limit - 1 - row) * 4;
+        int score = p.a + (head * pitch + row) * pitch;
+        float m = -1.e20, z[5];
+        for (int k = 0; k < 5; k++) {
+            int col = j + k * B;
+            float v = -1.e20;
+            if (col < p.n) {
+                int w = pos + col * 4;
+                v = float(h[score + col]) + coeff.x * float(h[w]) + coeff.y * float(h[w + 1]) +
+                    coeff.z * float(h[w + 2]) + coeff.w * float(h[w + 3]);
+            }
+            z[k] = v;
+            m = max(m, v);
+        }
+        m = blockMax(m);
+        float s = 0.;
+        for (int k = 0; k < 5; k++) {
+            z[k] = exp(z[k] - m);
+            s += z[k];
+        }
+        float norm = 1. / blockSum(s);
+        for (int k = 0; k < 5; k++)
+            if (j + k * B < pitch)
+                h[score + j + k * B] = float16_t(z[k] * norm);
+        return;
+    }
+    if (p.op == NORMALIZE) {
+        int off = row * D + j;
+        float u = float(h[p.a + off]), v = float(h[p.a + off + B]);
+        float x = u - float(h[p.c + j]), y = v - float(h[p.c + j + B]);
+        float scale = inversesqrt(blockSum(x * x + y * y) / D) * float(h[p.d]);
+        float s = float(h[p.b + off]), t = float(h[p.b + off + B]);
+        h[p.a + off] = float16_t(s + (u * scale - s) * float(h[p.e + j]));
+        h[p.a + off + B] = float16_t(t + (v * scale - t) * float(h[p.e + j + B]));
+        return;
+    }
+    if (i >= p.n)
+        return;
+    int o = p.a + i;
+    switch (p.op) {
+    case INPUT_FEATURES: {
+        int dst = p.a + i / 100 * 300 + i % 100;
+        h[dst] = float16_t(io[p.b + i]);
+        h[dst + 100] = float16_t(io[p.b + i + p.n]);
+        h[dst + 200] = float16_t(io[p.b + i + 2 * p.n]);
+        break;
+    }
+    case OUTPUT_FEATURES:
+        io[o] = float(h[p.b + i] + h[p.c + i % 100]);
+        break;
+    case ADD_BIAS:
+        h[o] += h[p.b + i % p.c];
+        break;
+    case RESIDUAL: {
+        float16_t y = h[o] + (h[p.b + i] + h[p.c + i % D]);
+        h[o] = p.d < 0 ? y : y + h[p.d + i % D];
+        break;
+    }
+    case SWOOSH:
+        h[o] = float16_t(swoosh(float(h[o] + h[p.b + i % p.c]), 4., .035));
+        break;
+    case BYPASS: {
+        float orig = float(h[p.b + i]);
+        h[o] = float16_t(orig + (float(h[o]) - orig) * float(h[p.c + i % D]));
+        break;
+    }
+    case DOWNSAMPLE: {
+        float v = 0.;
+        for (int k = 0; k < p.e; k++)
+            v += float(h[p.b + min(i / D * p.e + k, p.d - 1) * D + i % D]) * float(h[p.c + k]);
+        h[o] = float16_t(v);
+        break;
+    }
+    case UPSAMPLE: {
+        float orig = float(h[o]);
+        h[o] =
+            float16_t(orig + (float(h[p.b + i / D / p.d * D + i % D]) - orig) * float(h[p.c + i % D]));
+        break;
+    }
+    case NONLINEAR_GATE: {
+        int channel = i % 384, off = p.b + i / 384 * 1152 + channel;
+        float gate = tanh(float(h[off] + h[p.c + channel]));
+        h[o] = float16_t(gate * float(h[off + 384] + h[p.c + channel + 384]));
+        h[off + 768] += h[p.c + channel + 768];
+        break;
+    }
+    case NONLINEAR_SCALE:
+        h[o] *= h[p.b + i / 384 * 1152 + i % 384 + 768];
+        break;
+    case CONV_GATE: {
+        int src = p.b + i / D * 1024 + i % D;
+        float g = float(h[src + D] + h[p.c + D + i % D]);
+        h[o] = float16_t(float(h[src] + h[p.c + i % D]) * (1. / (1. + exp(-g))));
+        break;
+    }
+    case CONVOLUTION: {
+        float v = float(h[p.d + i % D]);
+        int first = i / D - p.e / 2, last = min(p.n / D - first, p.e);
+        for (int k = max(-first, 0); k < last; k++)
+            v += float(h[p.c + k * D + i % D]) * float(h[p.b + (first + k) * D + i % D]);
+        h[o] = float16_t(swoosh(v, 1., .31326169));
+        break;
+    }
+    }
+}

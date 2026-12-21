@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Agent Studio · 1122 Academy</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/brand/manrope-800.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/static/admin.css">
+  <script type="module" src="/static/admin.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+    <symbol id="i-hidden" viewBox="0 0 24 24"><path d="M3 3l18 18M10 5.2a10 10 0 0 1 2-.2c6.5 0 10 7 10 7a20 20 0 0 1-3 4M6.2 6.7A17 17 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 4.7-1.3M9.8 9.8a3.1 3.1 0 0 0 4.4 4.4"/></symbol>
+    <symbol id="i-call" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l5-3.5a.6.6 0 0 1 1 .5v10a.6.6 0 0 1-1 .5L16 14"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 10v4m4-7v10m4-14v18m4-16v14m4-11v8m4-6v4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m15 5 4 4M4 15 16.5 2.5a2.1 2.1 0 0 1 3 0l2 2a2.1 2.1 0 0 1 0 3L9 20l-6 1 1-6Z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m6-13 5 5-5 5M8 12h13"/></symbol>
+    <symbol id="i-face" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M9 9v1m6-1v1m-6.5 4a4.4 4.4 0 0 0 7 0"/></symbol>
+    <symbol id="i-body" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2M8 19v2m8-2v2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 4C9 10 8 11 2 12c6 1 7 2 8 8 1-6 2-7 8-8-6-1-7-2-8-8Zm9-2v6m-3-3h6m-3 12v4m-2-2h4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M3 15v3a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-3"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 5v5h-5M4 19v-5h5M20 10a8 8 0 0 0-15-2M4 14a8 8 0 0 0 15 2"/></symbol>
+    <symbol id="i-codex" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="5"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+    <symbol id="i-claude" viewBox="0 0 24 24"><path d="m12 2 .1 20M2 12l20-.1M7 3.4l10 17.2M3.4 7l17.2 10M7 20.6 17 3.4M3.4 17 20.6 7" stroke-width="2.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 1-3 3a4 4 0 1 0 6 6l3-3m-4-8 3-3a4 4 0 0 1 6 6l-3 3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+  </svg>
+  <div id="opening" class="opening" role="status"><span class="spinner"></span>Opening Agent Studio…</div>
+  <main id="login" hidden>
+    <div class="signInColumn">
+      <a class="brand" href="/admin"><img src="/brand/1122-beor-be.png" alt="1122 Academy">Agent Studio</a>
+      <form id="loginForm" method="post">
+        <h1>Welcome back<span>.</span></h1>
+        <p>Sign in to access your AI agents.</p>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="you@example.com" required maxlength="254">
+        <label for="password">Password</label>
+        <div class="secret">
+          <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256" placeholder="Enter your password">
+          <button id="reveal" class="iconButton" type="button" aria-label="Show password"><svg><use href="#i-eye"/></svg></button>
+        </div>
+        <p id="loginError" class="error" role="alert" hidden></p>
+        <button class="btn primary" id="signIn" type="submit">Sign in <svg><use href="#i-right"/></svg></button>
+      </form>
+      <a class="back" href="/"><svg><use href="#i-left"/></svg>Back to video call</a>
+    </div>
+    <aside class="showcase" aria-label="Sami preview">
+      <img id="showcaseImage" alt="Sami seated at his desk">
+      <div class="previewBar">
+        <div class="presenter"><svg><use href="#i-wave"/></svg><div>Sami<small>1122 Academy guide</small></div></div>
+        <div class="switch" role="group" aria-label="Preview camera view">
+          <button id="showFace" aria-pressed="false">Face</button>
+          <button id="showBody" aria-pressed="true">Body</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <div id="app" hidden>
+    <header>
+      <div class="top">
+        <a class="brand" href="#agents"><img src="/brand/1122-beor-be.png" alt="1122 Academy">Agent Studio</a>
+        <nav aria-label="Workspace">
+          <a id="navAgents" href="#agents"><svg><use href="#i-grid"/></svg>Agents</a>
+          <a id="navOrgs" href="#organizations"><svg viewBox="0 0 24 24"><path d="M3 21V4h12v17M15 10h6v11M1 21h22M7 8h4M7 12h4M9 21v-5"/></svg>Organizations</a>
+          <a id="navSettings" href="#settings"><svg><use href="#i-settings"/></svg>Settings</a>
+        </nav>
+        <div class="account">
+          <div class="initials" aria-hidden="true">A</div>
+          <div class="user"><span id="userRole">Administrator</span><small id="userEmail"></small></div>
+          <button id="logout" class="iconButton" title="Sign out" aria-label="Sign out"><svg><use href="#i-logout"/></svg></button>
+        </div>
+      </div>
+    </header>
+    <main class="workspace">
+      <div id="globalError" class="error" role="alert" hidden></div>
+      <section id="agents" hidden>
+        <div id="viewing" class="viewing" role="status" hidden>
+          <svg><use href="#i-eye"/></svg><span>Viewing <b id="viewingName"></b> as a member</span>
+          <a id="exitView" class="textButton" href="#organizations"><svg><use href="#i-left"/></svg>Exit preview</a>
+        </div>
+        <div class="pageHeading">
+          <div><h1>Agents <span class="count" id="count"></span></h1>
+            <p id="agentHint">Choose an agent to edit or start a video call.</p></div>
+          <a class="btn primary" id="newAgent" href="#new"><svg><use href="#i-add"/></svg>New agent</a>
+        </div>
+        <select id="teamFilter" aria-label="Filter agents by organization" hidden></select>
+        <div id="searchBox" class="search" hidden><svg><use href="#i-search"/></svg>
+          <input type="search" id="search" aria-label="Search agents" placeholder="Search by name or role">
+        </div>
+        <div id="cards" class="cards"></div>
+        <p id="noResults" hidden>No agents match your search.</p>
+      </section>
+      <section id="organizations" hidden>
+        <div class="pageHeading">
+          <div><h1>Organizations</h1><p>Choose which agents each team can call.</p></div>
+          <button class="btn primary" id="newOrg"><svg><use href="#i-add"/></svg>New organization</button>
+        </div>
+        <div id="emptyOrgs" class="panel">
+          <svg><use href="#i-grid"/></svg>
+          <h2>Create your first organization</h2>
+          <p>Assign agents, then add people who can call them with their own login.</p>
+        </div>
+        <div id="orgLayout" hidden>
+          <div id="orgList" aria-label="Organizations"></div>
+          <div class="orgDetail">
+            <div class="panel">
+              <div class="orgBar"><h2 id="orgTitle"></h2><div class="orgActions"><a id="viewOrg" class="textButton" href="#organizations"><svg><use href="#i-eye"/></svg>View as member</a><button id="renameOrg" class="textButton"><svg><use href="#i-edit"/></svg>Rename</button></div></div>
+              <form id="assignForm">
+                <fieldset><legend>Assigned agents</legend>
+                  <div id="assignList"></div>
+                </fieldset>
+                <div class="orgBar"><small id="assignmentCount"></small><button id="saveAccess" class="btn primary" disabled>Save access</button></div>
+              </form>
+            </div>
+            <div class="panel">
+              <div class="orgBar"><h2>Members <span class="count" id="memberCount"></span></h2>
+                <button class="btn light" id="newUser"><svg><use href="#i-add"/></svg>Add user</button></div>
+              <small>Members sign in to Agent Studio with their email and password.</small>
+              <div id="orgUsers"></div>
+            </div>
+            <div class="orgBar"><button class="textButton" id="copyLogin"><svg><use href="#i-link"/></svg>Copy sign-in link</button><button class="textButton destructive" id="removeOrg">Delete organization</button></div>
+          </div>
+        </div>
+      </section>
+      <section id="editor" hidden>
+        <a class="back" href="#agents"><svg><use href="#i-left"/></svg>All agents</a>
+        <div class="pageHeading">
+          <h1 id="editorTitle">New agent</h1>
+          <button id="draftButton" class="btn light"><svg><use href="#i-spark"/></svg><span>Draft with AI</span></button>
+        </div>
+        <form id="agentForm">
+          <div class="editorGrid">
+            <div class="panel">
+              <h2>Profile</h2>
+              <fieldset id="views">
+                <legend>Camera view</legend>
+                <div class="views">
+                  <label><input type="radio" value="face" name="avatar" checked>
+                    <img loading="lazy" src="/media/preview.webp" alt=""><span>Face <svg><use href="#i-check"/></svg></span></label>
+                  <label><input type="radio" value="body" name="avatar">
+                    <img loading="lazy" src="/media/body/sami-desk.png" alt=""><span>Body <svg><use href="#i-check"/></svg></span></label>
+                  <label id="ownPortrait" hidden><input type="radio" value="portrait" name="avatar">
+                    <img alt=""><span>AI portrait <svg><use href="#i-check"/></svg></span></label>
+                  <label id="customPortrait"><input type="radio" value="custom" name="avatar">
+                    <span class="customTile"><svg><use href="#i-spark"/></svg><b>Custom portrait</b><small>Upload a reference or describe the agent</small></span></label>
+                </div>
+                <small id="viewHelp">Both views use Sami’s appearance and voice.</small>
+              </fieldset>
+              <div id="creator" class="creator" hidden>
+                <label for="portraitDescription">Describe the agent’s appearance <span id="descriptionHint">Optional with a photo</span></label>
+                <textarea id="portraitDescription" rows="3" maxlength="1500" placeholder="e.g. A friendly woman in her thirties with short curly hair, a navy blazer, in a bright server room."></textarea>
+                <div class="labelLine">
+                  <label for="referencePhoto">Reference photo <span>Optional</span></label>
+                  <button id="pickPhoto" class="textButton" type="button"><svg><use href="#i-upload"/></svg>Upload photo</button>
+                  <input type="file" id="referencePhoto" accept="image/jpeg,image/png,image/webp" hidden>
+                </div>
+                <div id="referenceBox" class="reference" hidden><img id="referencePreview" alt="Reference photo"><button type="button" id="clearPhoto" class="textButton destructive">Remove</button></div>
+                <button type="button" id="generatePortrait" class="btn light"><svg><use href="#i-spark"/></svg><span>Generate portrait</span></button>
+                <div id="portraitResult" class="portraitResult" hidden>
+                  <img id="portraitImage" alt="Generated portrait">
+                  <div><b id="portraitState"></b><small id="portraitMessage"></small></div>
+                </div>
+                <p class="error" id="portraitError" role="alert" hidden></p>
+                <small class="privacyNote">Codex sends the description and photo to OpenAI to draw the portrait. Use photos you have the right to use. After you save, this computer prepares the animation, which takes about 50 minutes.</small>
+              </div>
+              <div id="portraitJob" class="portraitJob" hidden>
+                <img id="jobImage" alt="">
+                <div class="jobInfo">
+                  <b id="jobStage"></b>
+                  <div class="progress" role="progressbar" aria-labelledby="jobStage" aria-valuemin="0" aria-valuemax="100"><i id="jobBar"></i></div>
+                  <small id="jobMessage"></small>
+                  <div class="jobActions"><button type="button" id="retryJob" class="textButton" hidden>Retry</button><button type="button" id="dismissJob" class="textButton" hidden>Dismiss</button></div>
+                </div>
+              </div>
+              <label for="name">Agent name</label>
+              <input name="name" id="name" required maxlength="48" placeholder="e.g. Alex">
+              <label for="role">Role</label>
+              <input name="role" id="role" required maxlength="100" placeholder="e.g. Admissions coach">
+              <label for="provider">Conversation provider</label>
+              <select name="provider" id="provider"></select>
+              <small>Manage connections in <a href="#settings">Settings</a>.</small>
+            </div>
+            <div class="panel">
+              <h2>Conversation</h2>
+              <label for="greeting">Opening message <span>Optional</span></label>
+              <textarea name="greeting" id="greeting" rows="2" maxlength="160" placeholder="Hi, I’m Alex. How can I help you today?"></textarea>
+              <small>Leave blank for a short greeting using the agent’s name.</small>
+              <label for="definition">Definition</label>
+              <textarea name="definition" id="definition" rows="5" required maxlength="4000" placeholder="Describe how your agent should speak, what it should help with, and where to set limits."></textarea>
+              <div class="labelLine">
+                <label for="knowledge">Knowledge base</label>
+                <button id="import" class="textButton" type="button"><svg><use href="#i-upload"/></svg>Import text</button>
+                <input type="file" id="file" accept=".txt,.md,.csv,text/plain,text/markdown,text/csv" multiple hidden>
+              </div>
+              <textarea name="knowledge" id="knowledge" rows="8" maxlength="32000" placeholder="Add facts, answers to common questions, policies, or instructions for finding more information."></textarea>
+              <div class="hints"><small>Paste text or append TXT, MD or CSV files.</small><small id="charCount"></small></div>
+              <p class="error" id="importError" role="alert" hidden></p>
+              <label for="sources">Web sources <span>Optional</span></label>
+              <textarea name="sources" id="sources" rows="3" maxlength="8000" spellcheck="false" autocapitalize="off" placeholder="https://example.com/about&#10;https://example.com/projects"></textarea>
+              <small>Up to 20 public links, one per line. The agent also finds links in the knowledge base and can show pages in Brave during a call.</small>
+              <small class="privacyNote">The provider receives your profile and reference material. Use public links the agent can share. Leave out passwords and private information.</small>
+            </div>
+          </div>
+          <div class="panel accessPanel" id="accessPanel">
+            <div class="orgBar"><h2>Roles and access</h2><small id="accessState"></small></div>
+            <p id="accessIntro">Let this agent manage servers, networks, websites and platforms. Read-only commands run at once. Every change waits for the caller to approve it on screen.</p>
+            <div id="accessBody" hidden>
+              <label for="roles">What may this agent do?</label>
+              <textarea id="roles" rows="4" maxlength="6000" placeholder="e.g. Manage the web servers and the campus network. You may restart nginx and Docker services. Never delete data, users or backups."></textarea>
+              <fieldset class="trust"><legend>Who can use these credentials</legend>
+                <label class="check"><input type="checkbox" checked disabled> Administrator</label>
+                <div id="trustList"></div>
+                <small id="trustNote">Members of trusted organizations can use them in their calls. Website visitors never can.</small>
+              </fieldset>
+              <div class="orgBar"><small id="rolesSaved"></small><button type="button" id="saveRoles" class="btn light" disabled>Save roles</button></div>
+              <div class="orgBar credentialsHead"><h3>Credentials <span class="count" id="credentialCount">0</span></h3>
+                <button type="button" class="btn light" id="addCredential"><svg><use href="#i-add"/></svg>Add credential</button></div>
+              <div id="credentialList"></div>
+              <details id="activity"><summary>Recent activity</summary><div id="activityList"></div></details>
+              <small class="privacyNote">Secrets are encrypted on this computer and never shown again, sent to browsers or given to the AI provider. The provider sees names, hosts and user names, and the output of commands.</small>
+            </div>
+            <p class="error" role="alert" id="accessError" hidden></p>
+          </div>
+          <p class="error" role="alert" id="editError" hidden></p>
+          <div class="actions">
+            <button type="button" id="delete" class="textButton destructive" hidden><svg><use href="#i-delete"/></svg>Delete agent</button>
+            <a href="#agents" class="btn secondary">Cancel</a>
+            <button class="btn primary" id="save" type="submit">Create agent</button>
+          </div>
+        </form>
+      </section>
+      <section id="settings" hidden>
+        <div class="pageHeading"><div><h1>Settings</h1><p>Connect AI providers and choose how your agents use them.</p></div>
+          <button id="refresh" class="btn secondary"><svg><use href="#i-refresh"/></svg>Refresh</button>
+        </div>
+        <div class="panel connections">
+          <h2>Provider connections</h2>
+          <p>Connect with the accounts signed in on this computer. Disconnecting only affects Agent Studio.</p>
+          <div id="providers"></div>
+          <p class="error" id="connectError" role="alert" hidden></p>
+        </div>
+        <form id="settingsForm" class="panel">
+          <h2>Default providers</h2>
+          <div class="settingFields">
+            <div><label for="setup">Agent setup</label><select id="setup"></select>
+              <small>Draft roles, definitions and opening messages.</small></div>
+            <div><label for="conversation">Conversations</label><select id="conversation"></select>
+              <small>Answer calls for agents using the default provider.</small></div>
+          </div>
+          <div class="actions">
+            <small>Changes apply to new calls.</small>
+            <button class="btn primary" type="submit" id="saveSettings">Save changes</button>
+          </div>
+          <p class="error" role="alert" id="settingsError" hidden></p>
+        </form>
+      </section>
+    </main>
+  </div>
+  <template id="card">
+    <article class="card">
+      <div class="portrait">
+        <img alt="">
+        <span class="badge"><svg><use/></svg><span></span></span>
+      </div>
+      <div class="cardContent">
+        <div class="cardLine"><h2></h2><span class="engine"><i></i><span></span></span></div>
+        <p></p>
+        <div class="cardActions">
+          <a class="btn secondary edit"><svg><use href="#i-edit"/></svg>Edit agent</a>
+          <a class="btn dark call"><svg><use href="#i-call"/></svg><span>Open call</span></a>
+        </div>
+        <button class="publish"><svg><use href="#i-link"/></svg>Website embed <span>CDN off</span></button>
+      </div>
+    </article>
+  </template>
+  <template id="connection">
+    <div class="connection">
+      <div class="providerIcon"><svg><use/></svg></div>
+      <div class="providerCopy">
+        <div><h3></h3><span class="engine"><i></i><span></span></span></div>
+        <small></small>
+      </div>
+      <button class="btn"></button>
+    </div>
+  </template>
+  <dialog id="draft" aria-labelledby="draftTitle">
+    <button data-close class="iconButton close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    <h2 id="draftTitle">Draft with AI</h2>
+    <form id="draftForm">
+      <label for="brief">What should this agent do?</label>
+      <textarea id="brief" rows="4" maxlength="4000" required placeholder="Give applicants a friendly introduction to our program and explain the next steps."></textarea>
+      <small id="draftNote"></small>
+      <div class="actions"><button type="button" class="btn secondary" data-close>Cancel</button>
+        <button type="submit" id="generate" class="btn primary"><svg><use href="#i-spark"/></svg>Generate draft</button></div>
+    </form>
+    <div id="review" hidden>
+      <p>Review the suggestions before applying them to your form.</p>
+      <dl><dt>Role</dt><dd id="draftRole"></dd><dt>Definition</dt><dd id="draftDefinition"></dd>
+        <dt>Opening message</dt><dd id="draftGreeting"></dd></dl>
+      <div class="actions"><button id="revise" class="btn secondary">Revise brief</button>
+        <button id="apply" class="btn primary">Apply draft</button></div>
+    </div>
+    <p id="draftError" class="error" role="alert" hidden></p>
+  </dialog>
+  <dialog id="credentialDialog" aria-labelledby="credentialTitle">
+    <h2 id="credentialTitle">Add credential</h2>
+    <form id="credentialForm">
+      <label for="credentialKind">Type</label>
+      <select id="credentialKind">
+        <option value="ssh-key">SSH private key</option>
+        <option value="ssh-password">SSH password</option>
+        <option value="api-token">API token</option>
+      </select>
+      <label for="credentialLabel">Name</label>
+      <input id="credentialLabel" required maxlength="60" placeholder="e.g. Web server">
+      <div class="credentialGrid">
+        <div><label for="credentialHost" id="hostLabel">Host or IP address</label>
+          <input id="credentialHost" required maxlength="300" spellcheck="false" autocapitalize="off" placeholder="10.0.0.12"></div>
+        <div id="portField"><label for="credentialPort">Port</label>
+          <input id="credentialPort" type="number" min="1" max="65535" value="22"></div>
+      </div>
+      <label for="credentialUser" id="userLabel">User name</label>
+      <input id="credentialUser" maxlength="64" spellcheck="false" autocapitalize="off" placeholder="ubuntu">
+      <label for="credentialSecret" id="secretLabel">Private key</label>
+      <textarea id="credentialSecret" rows="5" maxlength="16000" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="-----BEGIN OPENSSH PRIVATE KEY-----"></textarea>
+      <small id="secretHint"></small>
+      <label for="credentialNotes">Notes for the agent <span>Optional</span></label>
+      <textarea id="credentialNotes" rows="2" maxlength="1000" placeholder="e.g. Ubuntu 24.04, runs nginx and the student portal in Docker."></textarea>
+      <p id="credentialError" class="error" role="alert" hidden></p>
+      <div class="actions"><button type="button" data-close class="btn secondary">Cancel</button><button class="btn primary" id="saveCredential">Add credential</button></div>
+    </form>
+  </dialog>
+  <dialog id="orgDialog" aria-labelledby="orgDialogTitle">
+    <h2 id="orgDialogTitle">New organization</h2>
+    <form id="orgForm">
+      <label for="orgName">Organization name</label>
+      <input id="orgName" required maxlength="90" placeholder="e.g. 42 Abu Dhabi" autofocus>
+      <p id="orgError" class="error" role="alert" hidden></p>
+      <div class="actions"><button type="button" data-close class="btn secondary">Cancel</button><button class="btn primary" id="saveOrg">Create organization</button></div>
+    </form>
+  </dialog>
+  <dialog id="userDialog" aria-labelledby="userTitle">
+    <h2 id="userTitle">Add user</h2>
+    <p id="userNote"></p>
+    <form id="userForm">
+      <div id="accountModes" role="group" aria-label="Account type">
+        <button id="newAccount" type="button" aria-pressed="true">New account</button>
+        <button id="existingAccount" type="button" aria-pressed="false">Existing user</button>
+      </div>
+      <div id="existingFields" hidden>
+        <label for="findUser">Find a platform user</label>
+        <input id="findUser" type="search" autocomplete="off" placeholder="Search by email">
+        <div id="userChoices" role="group" aria-label="Available accounts"></div>
+        <small id="choiceNote" role="status"></small>
+      </div>
+      <div id="createFields">
+      <label for="userMail">Email address</label>
+      <input id="userMail" type="email" maxlength="254" required autocomplete="off" autofocus>
+      <label for="newPassword">Password <span>12 characters or more</span></label>
+      <input id="newPassword" type="password" required minlength="12" maxlength="256" autocomplete="new-password">
+      <small id="shareLogin">Share the sign-in link and password privately with this person.</small>
+      </div>
+      <p id="userError" class="error" role="alert" hidden></p>
+      <div class="actions"><button type="button" data-close class="btn secondary">Cancel</button><button id="saveUser" class="btn primary">Add user</button></div>
+    </form>
+  </dialog>
+  <dialog id="cdnDialog" aria-labelledby="cdnTitle">
+    <button data-close class="iconButton close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    <h2 id="cdnTitle">Website embed</h2>
+    <p>Visitors can call this agent without signing in. Check that its knowledge, voice and portrait are suitable for public use.</p>
+    <form id="cdnForm">
+      <label for="origins">Allowed websites <span>One origin per line</span></label>
+      <textarea id="origins" rows="3" required placeholder="https://example.com&#10;https://www.example.com"></textarea>
+      <small>Use the exact HTTPS origin for each website. Local tests can use HTTP and a port.</small>
+      <div class="actions"><button type="button" class="textButton destructive" id="disableCdn">Disable CDN</button><button class="btn primary" id="saveCdn">Activate CDN</button></div>
+    </form>
+    <p id="cdnError" class="error" role="alert" hidden></p>
+    <div id="embedCode" hidden>
+      <label for="snippet">Embed code</label>
+      <textarea id="snippet" readonly rows="3" spellcheck="false"></textarea>
+      <small>Paste this script once on the website. A floating call button appears in the bottom right.</small>
+      <div class="orgBar"><button class="textButton" id="rotateCdn">Replace link</button><button id="copyCode" class="btn dark">Copy code</button></div>
+    </div>
+    <p id="localCdn">Local testing only. Configure CALL_PUBLIC_ORIGIN and an HTTPS proxy to serve visitors on other devices.</p>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Confirm</h2>
+    <p id="confirmText"></p>
+    <form method="dialog" class="actions">
+      <button value="no" class="btn secondary" autofocus>Cancel</button>
+      <button id="confirmAction" value="yes" class="btn danger">Confirm</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden><svg><use href="#i-check"/></svg><span></span></div>
+</body>
+</html>

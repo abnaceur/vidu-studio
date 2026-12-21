@@ -1,0 +1,4 @@
+# Optional, tested with Python 3.12 on Linux.
+kokoro-onnx==0.4.9
+onnxruntime==1.23.2
+numpy>=2.0,<3

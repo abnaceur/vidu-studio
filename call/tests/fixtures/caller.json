@@ -1,0 +1,32 @@
+[
+  {
+    "id": "nora",
+    "role": "avatar",
+    "lines": [
+      {
+        "say": "Hi Sami, I'm Nora. Do I need a degree to apply?",
+        "caption": "Hi Sami, I'm Nora. Do I need a degree to apply?"
+      }
+    ]
+  },
+  {
+    "id": "first",
+    "role": "avatar",
+    "lines": [
+      {
+        "say": "So, what should I do first?",
+        "caption": "So, what should I do first?"
+      }
+    ]
+  },
+  {
+    "id": "nod",
+    "role": "avatar",
+    "lines": [
+      {
+        "say": "Sami, smile and nod when you answer. What's six times seven?",
+        "caption": "Sami, smile and nod when you answer. What's six times seven?"
+      }
+    ]
+  }
+]

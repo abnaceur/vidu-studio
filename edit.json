@@ -1,0 +1,32 @@
+{
+  "fps": 24,
+  "url": "https://apply.1122.academy",
+  "short": [
+    {"id":"open",  "first":79, "frames":119},
+    {"id":"close", "first":0,  "frames":147},
+    {"id":"end",   "first":0,  "frames":94}
+  ],
+  "scenes": [
+    {"id":"open", "start":0, "duration":8.5, "trim_db":0.0},
+    {"id":"example", "start":8.5, "duration":9, "trim_db":-2.7},
+    {"id":"close", "start":17.5, "duration":6.5, "trim_db":-0.3},
+    {"id":"end", "start":24, "duration":4, "trim_db":-1.6}
+  ],
+  "taps":[2.36,2.69,6.19,6.52],
+  "captions": [
+    [0.12,1.72,"Your app works|perfectly.", "perfectly."],
+    [1.74,3.29,"Then someone|taps twice.", "taps twice."],
+    [3.43,5.14,"At 1122 Academy,", "1122"],
+    [5.16,6.30,"you learn to code", "code"],
+    [6.32,8.28,"by building projects|with your peers.", "your peers."],
+    [8.56,10.17,"Say you’re building|a booking app.", "a booking app."],
+    [10.20,11.66,"A teammate|taps twice,", "twice,"],
+    [11.68,13.57,"and one person|gets two seats.", "two seats."],
+    [13.64,15.50,"You fix the bug,|test it together,", "together,"],
+    [15.54,17.25,"and explain|why it works.", "why it works."],
+    [17.61,19.76,"If you’re 18 or older,|you can apply.", "18 or older,"],
+    [19.80,22.09,"You don’t need a degree|or coding experience,", "coding experience,"],
+    [22.10,23.75,"and there’s|no tuition.", "no tuition."],
+    [24.06,27.89,"Start with the online games|at 1122.academy.", "1122.academy."]
+  ]
+}

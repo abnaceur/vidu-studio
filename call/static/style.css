@@ -1,0 +1,579 @@
+@font-face { font-family: Manrope; src: url(/brand/manrope-600.ttf); font-weight: 500 699; font-display: swap }
+@font-face { font-family: Manrope; src: url(/brand/manrope-800.ttf); font-weight: 700 900; font-display: swap }
+@font-face { font-family: DMMono; src: url(/brand/dm-mono-500.ttf); font-weight: 500; font-display: swap }
+:root {
+  color-scheme: light;
+  --paper: #fbfaf7; --ink: #17191e; --muted: #606269; --line: #dfdedb;
+  --blue: #304ff0; --hover: #213ed4; --green: #29d58c; --red: #d33740;
+  --pad: clamp(24px, 5.2vw, 92px);
+  color: var(--ink); background: var(--paper);
+  font: 600 16px/1.55 Manrope, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+*, *::before, *::after { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, p { margin: 0 }
+button, input, select { color: inherit; font: inherit }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; background: none;
+  padding: 0; cursor: pointer; border: 0; border-radius: 999px;
+  transition: transform .16s, color .16s, border-color .16s, background .16s, box-shadow .16s;
+}
+button:disabled { cursor: default }
+button:active:not(:disabled) { transform: scale(.965) }
+button:focus-visible, a:focus-visible, select:focus-visible, #messages:focus-visible {
+  outline: 3px solid var(--blue); outline-offset: 4px;
+}
+a { color: inherit; text-decoration: none }
+svg {
+  width: 21px; height: 21px; display: inline-block; flex-shrink: 0; fill: none;
+  stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.85; stroke: currentColor;
+}
+.symbols { position: absolute; width: 0; height: 0 }
+.shell {
+  width: min(100%, 1660px); padding: 0 var(--pad); margin-inline: auto;
+  min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-rows: auto 1fr auto;
+}
+header, footer, nav, .brand, .navItem, .chatHeading, .state, .lineStatus { display: flex; align-items: center }
+header, footer, .chatHeading, .lineStatus { justify-content: space-between }
+header { padding-top: clamp(22px, 3.7vh, 48px); padding-bottom: 15px }
+.brand { gap: 15px; font-size: 22px; letter-spacing: -.055em; font-weight: 800 }
+.brand img { width: 78px; height: auto; display: block; border-radius: 7px }
+nav { gap: 28px }
+.navItem { gap: 8px; font-size: 14px; letter-spacing: -.02em; min-height: 42px }
+.navItem svg { width: 19px; height: 19px }
+.round, .glass { height: 46px; width: 46px; border: 1px solid var(--line) }
+.round { background-color: rgba(255,255,255,.4) }
+main {
+  --mediaWidth: min(55.5vw, 880px, max(54vh, calc((100svh - 226px) * 1.3214)));
+  display: grid; align-items: center; justify-content: center;
+  grid-template-columns: minmax(0, var(--mediaWidth)) minmax(346px, min(30.5vw, 466px));
+  gap: clamp(42px, 5.4vw, 96px);
+  padding: clamp(28px, 4.3vh, 60px) 0;
+}
+#stage, #lobby, #chat { min-width: 0 }
+#picture {
+  position: relative; border-radius: clamp(20px, 2vw, 32px); aspect-ratio: 1184/896;
+  background-color: #262427; overflow: hidden; isolation: isolate; color: #fff;
+  box-shadow: 0 18px 46px -30px #4025134d, 0 2px 6px #40251308;
+}
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none }
+#poster { object-fit: fill }
+/* One fixed portrait. Only the area occupied by the face is composited. */
+#speaker {
+  inset: auto;
+  object-fit: fill;
+  contain: strict;
+}
+#speaker.show { will-change: transform }
+/* Feather the edge against the underlying portrait after browser color conversion. */
+[data-avatar=face] #speaker {
+  mask-image: linear-gradient(to bottom, transparent, #000 1.5%, #000 92%, transparent),
+              linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-composite: intersect;
+}
+.layer:not(#poster) { opacity: 0 }
+#picture .show { opacity: 1 }
+#presence, .glass {
+  position: absolute; z-index: 3; background-color: rgb(16 18 20 / .55);
+  backdrop-filter: blur(16px); border: 1px solid #ffffff29;
+}
+#presence {
+  top: 21px; left: 21px; padding: 0 14px; display: flex; gap: 9px; align-items: center;
+  border-radius: 32px; height: 35px; font-size: 13px; letter-spacing: -.005em;
+}
+#presence i { width: 8px; height: 8px; border-radius: 50%; background-color: #55f4aa }
+#presence time { font: 500 13px DMMono, monospace; padding-left: 10px; border-left: 1px solid #ffffff50 }
+#expand { top: 19px; right: 20px; width: 41px; height: 41px }
+#expand svg { width: 20px; height: 20px; stroke-width: 2 }
+#self {
+  position: absolute; right: 3%; top: max(21%, 69px); width: 20%; aspect-ratio: 4/3;
+  border-radius: 15px; overflow: hidden; background: #272c37; box-shadow: 0 4px 16px #0004;
+  border: 1px solid #fff7;
+}
+#camera { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1) }
+#self span {
+  position: absolute; left: 9px; bottom: 7px; font-size: 11px;
+  border-radius: 8px; padding: 1px 7px; background-color: #0007;
+}
+/* Reserve the caption line when enabled so the face and polo stay in view. */
+#stage { --row: 0px }
+#stage:has(#captionRow:not([hidden])) { --row: 62px }
+#captionRow { height: var(--row); display: grid; place-items: center; width: 100%; padding-top: 6px }
+#captions {
+  background: #202127; color: white; border-radius: 10px; padding: 4px 12px;
+  font-size: clamp(14px, 2.3cqi, 17px); line-height: 1.28; text-align: center;
+  text-wrap: balance; overflow-wrap: anywhere; max-width: 96%;
+}
+#stage:has(#captionRow:not([hidden])) #tools { margin-top: 7px }
+#lobby { padding: 0 0 0 1px }
+.kicker {
+  display: flex; align-items: center; gap: 11px; margin-bottom: clamp(13px,2vh,23px);
+  font: 500 13px/1.4 DMMono, monospace; text-transform: uppercase; letter-spacing: .11em; color: var(--blue);
+}
+.kicker svg { width: 25px; height: 25px; stroke-width: 2.35 }
+h1 { font-size: clamp(56px,5.1vw,82px); line-height: 1.075; letter-spacing: -.062em; font-weight: 800 }
+h1 span { color: var(--blue) }
+.description {
+  font-size: clamp(17px,1.32vw,21px); font-weight: 600; line-height: 1.6;
+  color: #565860; letter-spacing: -.023em; margin-top: 19px; text-wrap: pretty;
+}
+.toggles { display: flex; gap: 12px; margin-top: clamp(28px,4.5vh,48px); margin-bottom: 16px }
+.toggle {
+  flex: 1; border: 1px solid #dcdcd9; background: #ffffff96;
+  min-height: 54px; gap: 9px; padding-inline: clamp(12px,1.2vw,22px); white-space: nowrap;
+  font-size: clamp(14px,1vw,16px); letter-spacing: -.018em;
+}
+.toggle svg { width: 19px; height: 19px }
+.toggle i {
+  display: block; width: 30px; height: 18px; background: #c7c8ca;
+  border-radius: 12px; padding: 3px; margin-left: auto; transition: background .2s;
+}
+.toggle i:after {
+  content: ""; display: block; border-radius: 50%; width: 12px; height: 12px; background: white;
+  box-shadow: 0 1px 3px #0002; transition: transform .2s;
+}
+.toggle[aria-pressed=true] i { background: var(--blue) }
+.toggle[aria-pressed=true] i:after { transform: translateX(12px) }
+.primary {
+  width: 100%; color: #fff; background: var(--blue); height: clamp(56px, 4.5vw, 68px);
+  font-size: 18px; font-weight: 800; letter-spacing: -.02em; gap: 12px;
+  box-shadow: 0 5px 9px -6px #1434be70, 0 2px 3px #1434be12;
+}
+.primary:disabled { opacity: .6 }
+.joinNote {
+  display: flex; justify-content: center; align-items: center; gap: 8px;
+  color: var(--muted); margin-top: 19px; font-size: 14px; letter-spacing: -.015em;
+}
+.joinNote svg { width: 18px; height: 18px }
+#billing { color: #925c10; margin-top: 15px; font-size: 14px }
+footer {
+  padding: 20px 0 max(23px, env(safe-area-inset-bottom)); border-top: 1px solid #e7e5e0;
+  color: #63656d; font-size: 13px; letter-spacing: -.01em;
+}
+footer b { color: #8a8d93; margin-inline: 3px }
+footer button { gap: 6px; padding: 4px 0 }
+footer svg { width: 16px; height: 16px }
+#connecting, #ended {
+  position: absolute; z-index: 4; inset: 0; display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 16px; background: #100f16a6; backdrop-filter: blur(10px);
+}
+#ended { background: #1c202af5; gap: 12px }
+#ended>svg { width: 37px; height: 37px; margin-bottom: 5px }
+h2, #ended h2 { font-size: 25px; letter-spacing: -.045em; line-height: 1.24; font-weight: 800 }
+#ended h2 { font-size: clamp(24px,2.5vw,43px) }
+#summary { color: #dadce7; text-align: center; max-width: 80% }
+#again { width: auto; padding: 0 30px; height: 52px; margin-top: 12px; font-size: 16px }
+#back, #cancel { padding: 8px 16px; font-size: 14px }
+#cancel { border: 1px solid #fff6 }
+.loader { width: 38px; height: 38px; border-radius: 50%; border: 3px solid #fff4; border-left-color: white; animation: spin .85s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+[data-view=call] main, [data-view=ended] main {
+  --mediaWidth: min(54.8vw, 860px, max(52vh, calc((100svh - 252px) * 1.3214)));
+  gap: clamp(30px,4vw,74px); padding-block: 22px;
+}
+#tools { display: flex; justify-content: center; align-items: center; gap: 13px; margin-top: 22px }
+#tools .round { width: 53px; height: 53px; background: white }
+#tools .round[aria-pressed=true] { background: #1d2029; color: white; border-color: #1d2029 }
+#tools #cc[aria-pressed=true] { background: var(--blue); border-color: var(--blue) }
+.danger { height: 53px; background: var(--red); padding-inline: 21px; color: white; margin-left: 8px; font-size: 15px; font-weight: 800 }
+.danger svg { width: 25px; height: 25px }
+#chat {
+  display: flex; flex-direction: column; min-height: 0; height: min(100%, 744px);
+  max-height: calc(var(--mediaWidth) / 1.3214 + 75px);
+  align-self: center; overflow: hidden;
+}
+.chatHeading { border-bottom: 1px solid var(--line); padding: 0 0 13px }
+#save { color: var(--muted); width: 42px; height: 42px }
+#messages { overflow: auto; scrollbar-width: thin; padding: 18px 4px 12px 0; flex: 1; min-height: 0; overscroll-behavior: contain }
+.message { margin-bottom: 19px; overflow-wrap: anywhere; padding-right: 5% }
+.message .by { display: block; font-size: 13px; color: var(--blue); font-weight: 800; margin-bottom: 4px }
+.message p { white-space: pre-wrap; letter-spacing: -.018em; line-height: 1.6; font-size: clamp(15px,1.13vw,18px) }
+.message.user { margin-left: 10%; text-align: right; padding: 0 }
+.message.user p { background: #ededea; padding: 10px 16px; border-radius: 19px 19px 4px 19px; text-align: left; display: inline-block; max-width: 100% }
+.message.user .by { color: #61636a; margin-right: 4px }
+.message small { color: var(--muted); display: block; margin-top: 4px }
+#chatBottom { padding-top: 5px; border-top: 1px solid var(--line) }
+.lineStatus { height: 46px; font-size: 14px; color: #565862 }
+.state { gap: 9px; font-size: 14px }
+#meter { display: flex; align-items: center; height: 24px; gap: 2px }
+#meter i { width: 3px; border-radius: 4px; height: 4px; background: var(--blue); transition: height .09s }
+#meter i:nth-child(2n) { animation-delay: -.4s }
+#meter i:nth-child(3n) { animation-delay: -.63s }
+[data-state=speaking] #meter i, [data-state=thinking] #meter i { animation-name: pulse; animation-duration: .72s; animation-iteration-count: infinite; animation-direction: alternate }
+[data-state=thinking] #meter i { animation-duration: 1.2s }
+@keyframes pulse { 0%, 25% { height: 5px } 55% { height: 18px } 100% { height: 8px } }
+#stop { gap: 4px; padding: 7px 3px; color: var(--blue); font-weight: 800 }
+#stop svg { width: 17px; height: 17px }
+#sendForm { display: flex; border: 1px solid #d5d5d3; border-radius: 25px; padding: 6px 6px 6px 18px; gap: 8px; background: white }
+#sendForm:focus-within { border-color: #3452ef; box-shadow: 0 0 0 3px #3856f013 }
+#question { flex: 1; border: none; background: transparent; min-width: 0; outline: 0; font-size: 16px; letter-spacing: -.02em }
+#send { width: 39px; height: 39px; color: white; background: var(--blue) }
+#send:disabled { background: #efefec; color: #82848c }
+#saveAfter { margin: 14px auto 0; color: var(--blue); padding: 7px 14px }
+dialog {
+  background: var(--paper); color: inherit; width: min(480px,92vw);
+  padding: 36px; border: none; border-radius: 25px; box-shadow: 0 24px 99px #0002;
+}
+dialog::backdrop { background: #16191d73; backdrop-filter: blur(5px) }
+dialog .close { position: absolute; top: 24px; right: 24px; height: 38px; width: 38px }
+dialog h2 { margin: 0 38px 23px 0 }
+dialog p { margin-top: 14px; color: #52545b; line-height: 1.6; font-size: 15px }
+dialog a { margin-top: 20px; display: inline-flex; align-items: center; gap: 6px; color: var(--blue) }
+dialog a svg { width: 16px; height: 16px }
+dialog label { display: block; margin: 16px 0 7px; font-size: 14px; font-weight: 800 }
+dialog select { width: 100%; background: white; padding: 12px; border: 1px solid var(--line); border-radius: 12px }
+#testTone { margin-top: 20px; padding: 5px 20px; min-height: 45px }
+#notice {
+  position: fixed; background: #20232b; color: #fff; font-size: 15px; padding: 14px 21px;
+  top: max(15px,env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: min(94vw,560px); border-radius: 16px; z-index: 7;
+  box-shadow: 0 4px 10px #0002; pointer-events: none; text-align: center;
+}
+#stage:fullscreen, #stage.focus {
+  background: #101117; display: grid; place-content: center; justify-items: center;
+  position: fixed; inset: 0; z-index: 6;
+}
+#stage:is(:fullscreen,.focus) #picture { width: min(100vw, 132.14dvh); border-radius: 0 }
+[data-view=call] #stage:is(:fullscreen,.focus) #picture { width: min(100vw, calc((100dvh - 96px - var(--row)) * 1.3214)) }
+#stage:is(:fullscreen,.focus) #tools { padding-bottom: 15px; margin-top: 14px }
+@media (hover:hover) {
+  .toggle:hover, .round:hover, #tools .round:hover, #save:hover { background: #f0efeb; border-color: #cac9c5; color: var(--ink) }
+  .primary:not(:disabled):hover, #send:not(:disabled):hover { background: var(--hover); transform: translateY(-1px) }
+  .navItem:hover, footer button:hover, #stop:hover, #saveAfter:hover { color: var(--blue) }
+  .danger:hover { background: #bf2731 }
+  .glass:hover { background: #161824c9 }
+  #cancel:hover, #back:hover { background: #ffffff20 }
+}
+@media (max-width: 1100px) {
+  :root { --pad: 4vw }
+  main { gap: 4.5vw; grid-template-columns: minmax(0, var(--mediaWidth)) minmax(325px, 34vw) }
+  h1 { font-size: 54px }
+  .description { margin-top: 15px; font-size: 16.5px }
+  .toggles { margin-top: 26px; gap: 9px; margin-bottom: 13px }
+  .toggle { gap: 7px; min-height: 48px; padding-inline: 13px }
+  .toggle i { width: 27px; height: 16px }
+  .toggle i:after { width: 10px; height: 10px }
+  .toggle[aria-pressed=true] i:after { transform: translateX(11px) }
+  #tools { gap: 9px }
+  #tools .round { width: 45px; height: 45px }
+  .danger { height: 45px; margin-left: 2px }
+  #chat { max-height: calc(51vw / 1.3214 + 70px) }
+}
+@media (max-width: 825px) {
+  :root { --pad: max(18px,4.3vw) }
+  .shell { max-width: 680px }
+  header { padding: max(15px,env(safe-area-inset-top)) 0 15px }
+  .brand { font-size: 19px; gap: 12px }
+  .brand img { width: 65px; border-radius: 6px }
+  nav { gap: 17px }
+  .navItem span { display: none }
+  .navItem svg, nav .round svg { width: 20px; height: 20px }
+  nav .round, .navItem { width: 38px; height: 38px; min-height: 38px }
+  main, [data-view=call] main, [data-view=ended] main {
+    display: flex; flex-direction: column; justify-content: center; align-items: stretch;
+    padding: 10px 0 28px; gap: 27px;
+  }
+  #picture { border-radius: 20px }
+  #presence { font-size: 12px; left: 13px; top: 13px; height: 30px; padding: 0 11px; gap: 7px }
+  #expand { height: 34px; width: 34px; right: 11px; top: 11px }
+  #expand svg { width: 18px; height: 18px }
+  #self { width: 20%; border-radius: 10px; top: max(22%, 60px) }
+  #self span { display: none }
+  .kicker { font-size: 11px; margin-bottom: 10px; gap: 9px }
+  .kicker svg { width: 21px; height: 21px }
+  h1 { font-size: clamp(43px,10.8vw,58px) }
+  .description { font-size: 16px; margin-top: 12px; line-height: 1.5 }
+  .toggles { margin-top: 22px; gap: 10px }
+  .toggle { padding-inline: clamp(12px,3.8vw,23px); font-size: 14px }
+  .primary { height: 55px; font-size: 17px }
+  .joinNote { margin-top: 14px; font-size: 13px }
+  footer { padding: 15px 0; font-size: 12px }
+  [data-view=call] .shell, [data-view=ended] .shell { height: 100dvh; min-height: 0; grid-template-rows: auto 1fr }
+  body:is([data-view=call],[data-view=ended]) footer { display: none }
+  body:is([data-view=call],[data-view=ended]) main { min-height: 0; gap: 11px; padding: 0 0 max(12px, env(safe-area-inset-bottom)) }
+  [data-view=call] #stage, [data-view=ended] #stage { flex: none }
+  #stage:not(:fullscreen,.focus) #picture { max-height: 40dvh; width: auto; margin: auto }
+  #tools { margin: 13px 0 0; gap: clamp(6px, 2.6vw, 14px) }
+  #chat { flex: 1; width: 100%; max-height: none; min-height: 0 }
+  .chatHeading h2 { font-size: 17px; letter-spacing: -.025em }
+  .chatHeading { padding-bottom: 5px }
+  #save { height: 34px; width: 34px }
+  #save svg { height: 18px; width: 18px }
+  #messages { padding: 9px 2px 0 0 }
+  .message { margin-bottom: 10px }
+  .message .by { font-size: 12px; margin-bottom: 1px }
+  .message p { line-height: 1.45; font-size: 15px }
+  .message.user p { padding: 7px 11px }
+  #chatBottom { padding: 0 }
+  .lineStatus { height: 38px }
+  .state, #stop { font-size: 13px }
+  .danger { padding-inline: 18px; margin-left: 1px }
+  #ended { gap: 8px }
+  #ended>svg { display: none }
+  #again { margin-top: 5px; height: 44px }
+  #summary { font-size: 14px }
+  #captions { font-size: 13px }
+  dialog { padding: 26px }
+}
+@media (max-width: 825px) and (max-height: 730px) {
+  [data-view=call] header { display: none }
+  [data-view=call] main { padding-top: 10px }
+  #tools { margin-top: 10px }
+  #ended h2 { font-size: 21px }
+}
+@media (max-width: 825px) and (max-height: 525px) {
+  [data-view=call] #stage:not(.focus,:fullscreen) #picture { max-height: 25dvh }
+  [data-view=call] .chatHeading { display: none }
+  [data-view=call] #tools .round, [data-view=call] .danger { height: 39px }
+  #self { top: 36% }
+}
+@media (max-width: 394px) {
+  .danger span { display: none }
+  .toggle { font-size: 13px; padding: 0 10px; gap: 5px }
+  footer { font-size: 11px }
+  .joinNote { font-size: 12px }
+}
+@media (max-width: 345px) {
+  .toggle i { display: none }
+  #tools { gap: 6px }
+  .danger { padding-inline: 13px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: 0s !important }
+}
+#stage { container-type: inline-size }
+@container (max-width: 415px) {
+  #presence { left: 10px; top: 11px; height: 29px; padding: 0 9px; font-size: 11px; gap: 6px }
+  #presence time { font-size: 11px; padding-left: 6px }
+  #presence i { width: 7px; height: 7px }
+}
+@container (max-width: 345px) {
+  [data-view=call] #presenceText { display: none }
+  [data-view=call] #presence time { border: none; padding: 0 }
+  .danger span { display: none }
+  .danger { padding: 0 17px }
+}
+@media (min-width: 826px) and (max-height: 850px) {
+  header { padding: 18px 0 7px }
+  footer { padding: 12px 0 }
+  [data-view=call] main, [data-view=ended] main { padding-block: 15px; --mediaWidth: min(54.8vw,calc((100svh - 235px) * 1.3214)) }
+  main { padding-block: 16px; --mediaWidth: min(55.5vw,calc((100svh - 175px) * 1.3214)) }
+}
+@media (min-width: 826px) and (max-height: 695px) {
+  [data-view=call] footer, [data-view=ended] footer { display: none }
+  [data-view=call] main, [data-view=ended] main { --mediaWidth: min(54.8vw,calc((100svh - 190px) * 1.3214)) }
+}
+@media (min-width: 610px) and (max-height: 575px) and (orientation: landscape) {
+  :root { --pad: max(14px,env(safe-area-inset-left)) }
+  .shell { max-width: none; height: 100dvh; grid-template-rows: 1fr; padding: 0 var(--pad) }
+  header, footer { display: none }
+  [data-view=lobby] .shell, [data-view=connecting] .shell { grid-template-rows: auto 1fr; height: auto }
+  [data-view=lobby] header, [data-view=connecting] header { display: flex; padding: 7px 0 }
+  .brand img { width: 56px }
+  .brand { font-size: 17px }
+  .navItem { min-height: 36px }
+  nav .round { width: 34px; height: 34px }
+  main, body:is([data-view=call],[data-view=ended]) main {
+    display: grid; grid-template-columns: minmax(0,min(52vw,calc((100dvh - 76px) * 1.3214))) minmax(0,min(42vw,450px));
+    padding: 6px 0; gap: 20px; align-items: center; min-height: 0;
+  }
+  #stage:not(.focus,:fullscreen) #picture,
+  [data-view=call] #stage:not(.focus,:fullscreen) #picture { max-height: none; width: 100%; border-radius: 14px }
+  #stage:not(.focus,:fullscreen) #self { width: 20%; height: auto; top: max(23%, 60px) }
+  .kicker { font-size: 10px; margin-bottom: 5px }
+  .kicker svg { width: 17px; height: 17px }
+  h1 { font-size: clamp(30px, 7vw, 43px) }
+  .description { font-size: 14px; margin-top: 8px; line-height: 1.45 }
+  .toggles { margin: 13px 0 10px; gap: 6px }
+  .toggle { min-height: 40px; font-size: 13px; padding-inline: 9px }
+  .toggle i { display: none }
+  .primary { height: 42px; font-size: 15px }
+  .primary svg { width: 17px }
+  .joinNote { display: none }
+  #tools { margin-top: 10px; gap: min(2vw,10px) }
+  .danger, [data-view=call] #tools .round { height: 42px }
+  [data-view=call] #tools .round { width: 42px }
+  .danger span { display: none }
+  .danger { padding-inline: 18px; margin-left: 0 }
+  #chat { max-height: calc(100dvh - 22px); height: 100%; width: 100% }
+  [data-view=call] .chatHeading { display: flex }
+  .chatHeading { padding-bottom: 4px }
+  .chatHeading h2 { font-size: 17px }
+  #save { width: 36px; height: 36px }
+  #messages { padding-top: 6px }
+  .message { margin-bottom: 8px }
+  .message p { font-size: 14px; line-height: 1.4 }
+  #chatBottom { padding-top: 0 }
+  .lineStatus { height: 33px }
+  #sendForm { padding-block: 3px }
+  #send { width: 34px; height: 34px }
+  #ended>svg { display: none }
+  #captions { font-size: 13px }
+}
+@media (max-width: 609px) and (max-height: 526px) {
+  [data-view=call] #presence, [data-view=call] #expand, [data-view=call] #self { display: none }
+  [data-view=call] .shell { grid-template-rows: 1fr }
+  #captions { font-size: 12px; padding: 4px }
+}
+
+/* Keep the face clear when the call window is smaller than a phone in landscape. */
+@container (max-width: 534px) {
+  [data-view=call] #presenceText { display: none }
+  [data-view=call] #presence time { border: none; padding: 0 }
+  #expand { top: 10px; right: 10px; width: 35px; height: 35px }
+  #self { top: max(22%,54px); right: 3%; border-radius: 9px }
+}
+/* Keep the whole performance in view even with two lines of captions. */
+@media (min-width: 826px) and (min-height: 576px) {
+  [data-view=call] .shell { height: 100dvh; grid-template-rows: auto minmax(0,1fr) auto }
+  [data-view=call] main { grid-template-rows: minmax(0,1fr) }
+  [data-view=call] #stage:not(.focus,:fullscreen) {
+    container-type: size; align-self: stretch; display: flex; flex-direction: column; justify-content: center;
+  }
+  [data-view=call] #stage:not(.focus,:fullscreen) #picture {
+    width: min(100%,calc((100cqh - 75px) * 1.3214)); margin-inline: auto;
+  }
+  [data-view=call] #stage:not(.focus,:fullscreen):has(#captionRow:not([hidden])) #picture {
+    width: min(100%,calc((100cqh - var(--row) - 60px) * 1.3214));
+  }
+}
+@media (max-width: 825px) and (max-height: 730px) {
+  [data-view=call] #stage:not(.focus,:fullscreen):has(#captionRow:not([hidden])) #picture { max-height: 33dvh }
+}
+@media (min-width: 610px) and (max-height: 575px) and (orientation: landscape) {
+  [data-view=call] #stage:not(.focus,:fullscreen):has(#captionRow:not([hidden])) #picture {
+    max-height: calc(100dvh - 138px); width: auto; margin-inline: auto;
+  }
+}
+@media (max-width: 609px) and (max-height: 526px) {
+  [data-view=call] #stage:not(.focus,:fullscreen):has(#captionRow:not([hidden])) #picture { max-height: 23dvh }
+}
+
+/* Only the seated player draws the entire frame. */
+[data-avatar=body] #speaker { inset: 0 }
+[data-avatar=body] #poster { object-fit: cover }
+[data-loading] #lobby, [data-loading] #presence { visibility: hidden }
+#agentName { font-weight: inherit; overflow-wrap: anywhere }
+#description, #summary, #presenceText, #status, #connectText, .by { overflow-wrap: anywhere }
+.longName h1 { font-size: clamp(28px, 3.4vw, 46px) }
+#presence { max-width: 72% }
+#presenceText, #status { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.state { min-width: 0 }
+#stop { flex-shrink: 0 }
+#join:disabled { opacity: .54; cursor: not-allowed }
+body:not([data-view=lobby]) .studioLink { display: none }
+@media (max-width: 390px) {
+  nav { gap: 8px }
+  .navItem { justify-content: center }
+  .brand { gap: 8px }
+}
+
+/* The photo and the 3D performance share one responsive, square stage. */
+.portraitFrame { position: absolute; inset: 0 0 auto; aspect-ratio: 1; transform: translateY(-2%) }
+.portraitFrame #speaker {
+  mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 94%, transparent),
+              linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+[data-avatar=portrait] .brand b {
+  display: grid; place-items: center; background: var(--blue); color: white; border-radius: 12px;
+  width: 43px; height: 43px; font-size: 18px; letter-spacing: -.05em; flex: none;
+}
+[data-avatar=portrait] .brand span { overflow: hidden; max-width: 34vw; white-space: nowrap; text-overflow: ellipsis }
+[data-avatar=portrait] h1 { text-wrap: balance }
+#professionalRole { margin-top: 14px; color: var(--blue); font-size: 16px; letter-spacing: -.02em; overflow-wrap: anywhere }
+[data-avatar=portrait] .description { margin-top: 11px; font-size: clamp(16px,1.24vw,19px); line-height: 1.5 }
+[data-avatar=portrait] .toggles { margin-top: clamp(20px,3.6vh,34px) }
+#topics { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; align-items: center }
+#topics button, #copyEmail {
+  min-height: 35px; font-size: 13px; color: var(--blue); line-height: 1.3; font-weight: 800;
+  padding: 7px 12px; border: 1px solid #d4dcfc; background: #f3f5ff;
+}
+#topics button:hover, #copyEmail:hover { background: #e4eaff; border-color: #b3c1ff }
+.address, .profileLinks { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+.address { margin-top: 22px; padding: 13px; border-radius: 12px; background: #fff; border: 1px solid var(--line) }
+.address a { font-size: 15px; margin: 0; overflow-wrap: anywhere; letter-spacing: -.015em }
+#copyEmail { margin-left: auto; min-height: 32px; flex: none }
+.profileLinks { gap: 4px 22px; font-size: 14px }
+.profileLinks a:hover, .address a:hover { text-decoration: underline }
+@media (max-width: 825px) {
+  [data-avatar=portrait] .brand b { width: 37px; height: 37px; font-size: 16px; border-radius: 10px }
+  [data-avatar=portrait] .brand span { max-width: 30vw; font-size: 17px }
+  [data-avatar=portrait] nav { gap: 10px }
+  [data-avatar=portrait] #contact { width: auto; gap: 6px; font-size: 13px }
+  [data-avatar=portrait] #contact span { display: inline }
+  [data-avatar=portrait] #presence { max-width: 48% }
+  [data-avatar=portrait] #presenceText { font-size: 11px }
+  [data-avatar=portrait] h1 { font-size: clamp(29px,7.6vw,42px) }
+  #professionalRole { margin-top: 9px; font-size: 15px }
+  #topics { margin-top: 4px; gap: 5px }
+  #topics button { font-size: 12px; padding: 6px 9px; min-height: 32px }
+  .address { padding: 12px }
+}
+@media (max-width: 565px) {
+  [data-avatar=portrait] .brand span { display: none }
+  [data-avatar=portrait][data-view=call] #presenceText { display: inline; font-size: 0 }
+  [data-avatar=portrait][data-view=call] #presenceText::before { content: "AI"; font-size: 11px }
+  [data-avatar=portrait][data-view=call] #presence time { border: none; padding: 0 }
+}
+@media (max-width: 355px) {
+  #topics button { font-size: 11px; padding: 5px 7px }
+}
+@media (max-height: 550px) { #topics { display: none } }
+#compactContact { display: none; right: 12px; bottom: 10px; height: 33px; width: auto; padding: 0 12px; font-size: 12px }
+@media (max-width: 825px) and (max-height: 730px),
+       (min-width: 610px) and (max-height: 575px) and (orientation: landscape) {
+  [data-avatar=portrait][data-view=call] #compactContact { display: inline-flex }
+}
+
+.labReport { margin: 0 0 16px; background: #f3f6ff; border-radius: 14px; padding: 14px 16px; font-size: 14px; line-height: 1.5 }
+.labReport strong { display: block; color: var(--hover); margin-bottom: 6px }
+.labReport > div { display: flex; justify-content: space-between; padding-top: 4px }
+.labReport b { font-variant-numeric: tabular-nums }
+.labReport summary { cursor: pointer; font-size: 13px; color: var(--muted); padding: 3px 0 }
+.labReport details div { font: 12px/1.7 DMMono,monospace; max-height: 125px; overflow: auto; white-space: pre-wrap }
+.labReport.preview { background: #fff4e4; border: 1px solid #f1d6ac }
+.labReport.preview strong { color: #8b4207 }
+.labReport p:last-of-type { margin-top: 6px; font-size: 13px }
+.labReport .labActions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding: 12px 0 0; margin: 0 }
+.labReport button { background: white; font-size: 13px; padding: 9px 12px; color: var(--ink) }
+.labReport button:last-child { background: #a9381f; color: white }
+.labReport button:hover { box-shadow: 0 0 0 2px #ce916a }
+
+html:has([data-collapsed]), [data-collapsed] { background: transparent; overflow: hidden }
+[data-collapsed] > :not(#launcher, .symbols), [data-widget]:not([data-collapsed]) #launcher,
+[data-widget] :is(#studioLink, #researchTools, .webHelp, .webSetting, .webSetting + p, #shareScreen) { display: none !important }
+#launcher {
+  width: 100%; height: 56px; background: var(--blue); color: white;
+  font-weight: 800; padding: 0 19px; gap: 10px; letter-spacing: -.02em;
+}
+#launcher span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#launcher:hover { background: var(--hover) }
+#launcher:focus-visible { outline-offset: -5px; outline-color: white }
+[data-widget] header { display: flex; padding: 12px 46px 12px 0; gap: 10px }
+[data-widget] .brand { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px }
+[data-widget] nav { gap: 5px }
+#closeWidget { position: absolute; right: var(--pad); top: 12px; width: 38px; height: 38px; z-index: 4; background: #ededea }
+#closeWidget:hover { background: #e0e1e6 }
+[data-widget][data-loading]:not([data-collapsed]) .shell { visibility: hidden }
+[data-widget][data-loading]:not([data-collapsed])::after {
+  position: fixed; inset: 40% 0 auto; content: "Opening your call…"; text-align: center
+}
+[data-widget] #tools { gap: clamp(4px, 1.6vw, 10px) }
+[data-widget] #tools .round { width: clamp(33px,10vw,42px); height: clamp(33px,10vw,42px) }
+[data-widget] #hangup { padding: 0 13px }
+.actionCard { margin: 0 0 16px; background: #f3f6ff; border-radius: 14px; padding: 14px 16px; font-size: 14px; line-height: 1.5 }
+.actionCard strong { display: block; color: var(--hover); margin-bottom: 4px; overflow-wrap: anywhere }
+.actionCard small { display: block; color: var(--muted); overflow-wrap: anywhere }
+.actionCard pre { margin: 8px 0 0; padding: 8px 10px; background: #fff; border-radius: 9px; font: 12px/1.6 DMMono,monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow: auto }
+.actionCard .actionStatus { margin-top: 6px; font-size: 13px; color: var(--muted) }
+.actionCard summary { cursor: pointer; font-size: 13px; color: var(--muted); padding: 6px 0 0 }
+.actionCard.approval { background: #fff4e4; border: 1px solid #f1d6ac }
+.actionCard.approval strong { color: #8b4207 }
+.actionCard.failed .actionStatus { color: #a9381f; font-weight: 800 }
+.actionCard .labActions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding: 12px 0 0 }
+.actionCard button { background: white; font-size: 13px; padding: 9px 12px; color: var(--ink) }
+.actionCard button:last-child { background: #a9381f; color: white }

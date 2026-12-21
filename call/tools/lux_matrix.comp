@@ -1,0 +1,95 @@
+#version 450
+// One workgroup computes an H x W tile. Store four FP16 values per uvec2,
+// accumulate in FP32, and use a transposed right input for attention scores.
+// Every row stride and starting offset is a multiple of four half values.
+#ifndef H
+#define H 64
+#define W 64
+#endif
+#define TX 16
+#define TY 16
+#define BS 16
+#define R (H / TY)
+#define C (W / TX / 4)
+layout(local_size_x = TX, local_size_y = TY) in;
+layout(push_constant) uniform Parameters {
+    int a, b, c, m, n, k, lda, ldb, ldc, sa, sb, sc;
+}
+p;
+layout(std430, binding = 0) buffer Memory {
+    uvec2 v[];
+};
+shared float x[BS][H + 1];
+#ifdef TRANSPOSE
+shared float wt[BS][W + 1];
+#else
+shared vec4 w[BS][W / 4];
+#endif
+vec4 load4(int i) {
+    uvec2 u = v[i >> 2];
+    return vec4(unpackHalf2x16(u.x), unpackHalf2x16(u.y));
+}
+void main() {
+    int tx = int(gl_LocalInvocationID.x), ty = int(gl_LocalInvocationID.y), tid = tx + ty * TX;
+    int head = int(gl_WorkGroupID.z);
+    int r0 = int(gl_WorkGroupID.y) * H, c0 = int(gl_WorkGroupID.x) * W;
+    vec4 z[R][C];
+    for (int i = 0; i < R; i++)
+        for (int j = 0; j < C; j++)
+            z[i][j] = vec4(0.);
+    for (int base = 0; base < p.k; base += BS) {
+        for (int i = tid; i < H * (BS / 4); i += TX * TY) {
+            int row = i / (BS / 4), col = (i % (BS / 4)) * 4;
+            int off = p.a + head * p.sa + (r0 + row) * p.lda + col + base;
+            vec4 a = r0 + row < p.m && col + base < p.k ? load4(off) : vec4(0.);
+            x[col][row] = a.x;
+            x[col + 1][row] = a.y;
+            x[col + 2][row] = a.z;
+            x[col + 3][row] = a.w;
+        }
+        for (int i = tid; i < BS * (W / 4); i += TX * TY) {
+#ifdef TRANSPOSE
+            int row = i / (BS / 4), col = (i % (BS / 4)) * 4;
+            int off = p.b + head * p.sb + (c0 + row) * p.ldb + col + base;
+            vec4 b = c0 + row < p.n && col + base < p.k ? load4(off) : vec4(0.);
+            wt[col][row] = b.x;
+            wt[col + 1][row] = b.y;
+            wt[col + 2][row] = b.z;
+            wt[col + 3][row] = b.w;
+#else
+            int row = i / (W / 4), col = i % (W / 4);
+            int off = p.b + head * p.sb + (base + row) * p.ldb + c0 + 4 * col;
+            w[row][col] = base + row < p.k && c0 + 4 * col < p.n ? load4(off) : vec4(0.);
+#endif
+        }
+        barrier();
+        for (int t = 0; t < BS; t++) {
+            vec4 f[C];
+#ifdef TRANSPOSE
+            for (int j = 0; j < C; j++) {
+                int col = (tx + TX * j) * 4;
+                f[j] = vec4(wt[t][col], wt[t][col + 1], wt[t][col + 2], wt[t][col + 3]);
+            }
+#else
+            for (int j = 0; j < C; j++)
+                f[j] = w[t][tx + TX * j];
+#endif
+            for (int i = 0; i < R; i++) {
+                float g = x[t][ty + TY * i];
+                for (int j = 0; j < C; j++)
+                    z[i][j] += g * f[j];
+            }
+        }
+        barrier();
+    }
+    for (int i = 0; i < R; i++) {
+        int row = r0 + ty + i * TY;
+        for (int j = 0; j < C; j++) {
+            int col = c0 + 4 * (tx + TX * j);
+            if (row < p.m && col < p.n) {
+                int off = p.c + head * p.sc + row * p.ldc + col;
+                v[off >> 2] = uvec2(packHalf2x16(z[i][j].xy), packHalf2x16(z[i][j].zw));
+            }
+        }
+    }
+}

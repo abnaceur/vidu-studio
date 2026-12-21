@@ -1,0 +1,13 @@
+{
+ "reference":"intro",
+ "sources":{"intro":"desk/welcome.mp4","nods":"desk/nods.mp4"},
+ "camera":[[0.625234,-0.001653,231.5594],[0.001653,0.625234,6.83]],
+ "closed":94,
+ "idle":[["intro",129,228]],
+ "actions":[
+  {"name":"welcome","role":"welcome","rests":[48,83],"ranges":[["intro",0,133]]},
+  {"name":"nod","role":"listen","peak":21,"ranges":[["nods",0,33]]},
+  {"name":"incline","role":"listen","peak":19,"ranges":[["nods",33,64]]},
+  {"name":"offer","role":"offer","peak":16,"ranges":[["intro",0,48]]}
+ ]
+}

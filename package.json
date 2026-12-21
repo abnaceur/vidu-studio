@@ -1,0 +1,24 @@
+{
+  "name": "1122-vidu-presenter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "1122 Academy video calls with Codex and Vidu S3, plus prerecorded academy films",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "python3 scripts/finish.py",
+    "check": "python3 scripts/check.py",
+    "test": "python3 -m unittest discover -v -s tests",
+    "start": "bash call/start.sh",
+    "call": "bash call/start.sh",
+    "setup:call": "bash call/setup.sh",
+    "test:call": ".venv/bin/python -m unittest discover -v -s call/tests && node --test call/tests/*.test.mjs",
+    "admin:setup": ".venv/bin/python -m call.workspace"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "agora-rtc-sdk-ng": "4.24.10",
+    "qrcode": "1.5.4"
+  }
+}

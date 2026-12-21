@@ -1,0 +1,2 @@
+# Hosted S3 takes only. Rebuilding the offline edit needs no Python packages.
+requests>=2.32,<3

@@ -1,0 +1,15 @@
+{
+    "kind": "labs",
+    "voice": "sampled",
+    "pronunciation": {"42 Abu Dhabi": "Forty Two Abu Dhabi", "Ansible": "Ansible"},
+    "card": {
+        "intro": "Ask me anything, compare lab availability, or review a restart or shutdown by lab and row number. I use an AI voice modeled on Abdeljalil’s recordings.",
+        "website": "https://42abudhabi.ae/",
+        "topics": {
+            "Lab status": "How many machines are reachable in each lab?",
+            "Inventory": "Show the machine inventory by lab.",
+            "Restart row": "Restart lab 1 row 2.",
+            "Shut down row": "Shut down lab 1 row 2."
+        }
+    }
+}

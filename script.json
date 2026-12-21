@@ -1,0 +1,38 @@
+[
+  {
+    "id": "open",
+    "role": "avatar",
+    "prompt": "A locked-off medium close up of the same adult woman in a navy blazer speaking directly to the camera in her softly lit studio. She speaks naturally and clearly with precise lip sync. She gently raises her eyebrows with curiosity at the question, pauses, then smiles slightly and gives a small reassuring nod. Relaxed shoulders, steady eye contact, subtle breathing and natural blinking. She stays centered throughout. Her hands stay below frame. The camera and background remain still.",
+    "lines": [
+      {"say": "Your app works perfectly. Then someone taps twice.", "pause": 0.29, "caption": "Your app works perfectly.|Then someone taps twice."},
+      {"say": "At Eleven Twenty-Two Academy, you learn to code by building projects with your peers.", "caption": "At 1122 Academy,|you learn to code by building projects|with your peers."}
+    ]
+  },
+  {
+    "id": "example",
+    "role": "illustration",
+    "prompt": "In a fixed vertical interview shot the same woman, wearing a navy blazer in the original creative studio, continues speaking directly to the lens. A thoughtful slight lean forward, one very small head tilt of surprise as she tells a story, her expression relaxes into an encouraging smile. Natural, accurate spoken lip motion. Her eyes are lively and attentive. Subtle breathing and natural blinks, relaxed shoulders. No hands in frame. The camera and the studio background remain completely still.",
+    "lines": [
+      {"say": "Say you're building a booking app.", "caption": "Say you’re building|a booking app.", "pause": 0.18},
+      {"say": "A teammate taps twice, and one person gets two seats.", "caption": "A teammate taps twice,|and one person gets two seats.", "pause": 0.24},
+      {"say": "You fix the bug, test it together, and explain why it works.", "caption": "You fix the bug, test it together,|and explain why it works."}
+    ]
+  },
+  {
+    "id": "close",
+    "role": "avatar",
+    "prompt": "The same female technology educator in the navy jacket looks straight into the camera and speaks with an inviting, conversational tone. Natural speech movement and accurate lip sync. A small, confident head nod as she speaks, soft natural blinks and a warm smile at the end. Subtle upper body movement, hands stay below frame. The same lighting on her face, still background and completely stationary camera.",
+    "lines": [
+      {"say": "If you're eighteen or older, you can apply.", "caption": "If you’re 18 or older,|you can apply.", "pause": 0.18},
+      {"say": "You don't need a degree or coding experience, and there's no tuition.", "caption": "You don’t need a degree|or coding experience,|and there’s no tuition."}
+    ]
+  },
+  {
+    "id": "end",
+    "role": "identity",
+    "prompt": "The adult educator in her navy blazer speaks to the camera with clear articulation and a gentle inviting smile. Natural blinks, direct eye contact and a subtle finishing nod. The camera stays in the same eye-level portrait composition. Studio, clothing and soft lighting are unchanged. She ends looking into the camera, lips at rest in a relaxed smile. Hands remain out of shot.",
+    "lines": [
+      {"say": "Start with the online games at Eleven Twenty-Two dot academy.", "caption": "Start with the online games|at 1122.academy."}
+    ]
+  }
+]
