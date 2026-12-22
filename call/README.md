@@ -1,6 +1,8 @@
-# Agent Studio and video calls at 1122 Academy
+# Agent Studio and video calls
 
-[Open Agent Studio](http://127.0.0.1:1122/admin) · [Open the local call](http://127.0.0.1:1122/) · [Watch the recorded test](../output/1122-call-demo.mp4) · [English captions](../output/1122-call-demo.en.srt) · [Speaking close-up](../output/1122-sami-speaking.mp4) · [Expression preview](../output/1122-sami-expressions.mp4)
+[Open Agent Studio](http://127.0.0.1:1122/admin) · [Open the local call](http://127.0.0.1:1122/) · [Project overview](../README.md)
+
+This guide describes a prepared workstation. The source distribution omits personal voice data, generated recordings, exports and private workspace state. Local media paths below show where to put your own authorized files.
 
 Sami is a fictional male AI guide in a 1122 polo. He can talk about the academy, help you think through a project, or have an ordinary conversation. The call uses English. Each new call starts with an empty conversation and the saved profile for that agent.
 
@@ -237,7 +239,7 @@ Restart the call server after installation. With both optional decoders installe
 | 80–239 MiB | Vulkan with two 2 MiB buffers for weights | CPU |
 | Below 80 MiB | CPU | CPU |
 
-The worker checks for recovered memory during a call. If a low-memory decoder is already speaking, it prepares faster stages in the background using synthetic data and switches between phrases. A missing build or insufficient driver budget leaves the portable decoders available. The CPU path can be slow when other programs are rendering. On this laptop, leaving 680 MiB of GPU memory free produced the shortest waits. See [measured timings](../output/abdeljalil-speech-speed.md).
+The worker checks for recovered memory during a call. If a low-memory decoder is already speaking, it prepares faster stages in the background using synthetic data and switches between phrases. A missing build or insufficient driver budget leaves the portable decoders available. The CPU path can be slow when other programs are rendering. On this laptop, leaving 680 MiB of GPU memory free produced the shortest waits. See `../output/abdeljalil-speech-speed.md`.
 
 To measure a portrait locally, replace `AGENT_ID` with the installed portrait ID. Run this between calls so the benchmark has its own GPU memory.
 
@@ -365,14 +367,14 @@ The server launches a separate Brave instance per call and streams only the sele
 
 The browser sends visible text, section headings and control labels to the conversation provider for complex tasks. The provider chooses one action at a time. The app checks it against the current tab. Every request has a limit of nine steps and 105 seconds. You can ask to continue. Multi-step tasks may use several provider requests. Background reads only use GET. An interactive tab can also make a same-site form request during a deliberate action. Public searches can be submitted directly. Other supported submissions need a confirmation while sharing is active.
 
-The [conversation guide](guide.txt) is shared across agents. The two initial profiles each get their own copy of the [academy facts](academy.txt). They cannot see the caller, access applications or make admissions decisions. Check [1122 Academy](https://1122.academy) for current details and [1122 Apply](https://apply.1122.academy) for applications.
+The [conversation guide](guide.txt) is shared across agents. The two initial profiles each get their own copy of the [academy facts](academy.txt). They cannot see the caller, access applications or make admissions decisions. Check [the academy](https://1122.academy) for current details and [1122 Apply](https://apply.1122.academy) for applications.
 
 ## How the local presenter works
 
-- The built-in imagegen tool created [Sami's portrait](media/sami.png) with the [official 1122 artwork](../assets/brand/1122-beor-be.png) as the embroidery reference. The [exact portrait prompt](docs/portrait-prompt.txt) is included.
-- The synthetic voice blends Kokoro stock voices am_michael and am_puck. The original [greeting](media/presenter.mp4) and [dialogue reference](media/dialogue/presenter.mp4) were rendered in the [Townbox Vidu Space](https://huggingface.co/spaces/townbox/vidu-s3-mini) at 1184 × 896 and 24 fps. Their adjacent JSON files give the prompts, service metrics and source hashes. These two renders are already included.
+- The built-in imagegen tool created `media/sami.png` with the [official 1122 artwork](../assets/brand/1122-beor-be.png) as the embroidery reference. The [exact portrait prompt](docs/portrait-prompt.txt) is included.
+- The synthetic voice blends Kokoro stock voices am_michael and am_puck. The original `media/presenter.mp4` and `media/dialogue/presenter.mp4` were rendered in the [Townbox Vidu Space](https://huggingface.co/spaces/townbox/vidu-s3-mini) at 1184 × 896 and 24 fps. Their adjacent JSON files give the prompts, service metrics and source hashes. These two renders are already included.
 - [The face assets](docs/face.md) use a single appearance reference from the dialogue recording. Every head movement shares its first and final resting position. The mouth can return to rest even if an answer is interrupted halfway through a syllable.
-- The [body player](static/body.js) uses the [seated portrait](media/body/sami-desk.png), two silent video tracks and 278 speech poses from the original [desk project](../output/1122-desk-call.zip). The [gesture planner](static/gestures.mjs) times arm movements against speech peaks. An interruption silences the voice while the hands return to rest.
+- The [body player](static/body.js) uses the `media/body/sami-desk.png`, two silent video tracks and 278 speech poses from the original `../output/1122-desk-call.zip`. The [gesture planner](static/gestures.mjs) times arm movements against speech peaks. An interruption silences the voice while the hands return to rest.
 - The [provider adapters](providers.py) use the [Codex app-server](https://developers.openai.com/codex/app-server/) or the [Claude Code CLI](https://code.claude.com/docs/en/cli-reference). Each completed line is validated before use. Only the spoken text enters the transcript and voice. The browser starts preparing the matching gesture as the server synthesizes the line.
 - [The voice engine](voice.py) uses Whisper base.en to transcribe the caller and the selected local voice to speak. It reads or measures the duration of each speech sound, locates an accented vowel and chooses a path through a graph of mouth shapes. The player uses the same audio clock for the head, expression and speech.
 - [The renderer](static/media.js) holds the portrait still and redraws the face region. [The timeline](static/face.mjs) handles interruption and recovery. [The jaw alignment](static/jaw.mjs) follows the cheeks and chin as the head turns.
